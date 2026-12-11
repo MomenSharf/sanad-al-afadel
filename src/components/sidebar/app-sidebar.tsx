@@ -63,7 +63,7 @@ const user = {
 const navMain = [
   {
     title: "الرئيسية",
-    url: "/dashboard",
+    url: "/",
     icon: LayoutDashboard,
     roles: ALL_ROLES,
   },
