@@ -72,7 +72,7 @@ export function RowActionsMenu<T>({ row, actions, labels }: RowActionsMenuProps<
                   {Icon ? <Icon className="size-4" /> : null}
                   {labelOf(a)}
                 </DropdownMenuSubTrigger>
-                <DropdownMenuSubContent dir={dir}>
+                <DropdownMenuSubContent>
                   {renderItems(a.children)}
                 </DropdownMenuSubContent>
               </DropdownMenuSub>
@@ -103,7 +103,7 @@ export function RowActionsMenu<T>({ row, actions, labels }: RowActionsMenuProps<
             <span className="sr-only">{labels.actions}</span>
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent dir={dir} align="end" className="min-w-44">
+        <DropdownMenuContent  align="end" className="min-w-44">
           <DropdownMenuLabel>{labels.actions}</DropdownMenuLabel>
           <DropdownMenuSeparator />
           {renderItems(resolved)}

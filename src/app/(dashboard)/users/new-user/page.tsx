@@ -14,7 +14,7 @@ export const metadata = { title: "New user | Sanad Al-Afadel" };
 
 export default async function NewUserPage() {
   // Admin-only page (also enforce the role inside the server action)
-  const session = await auth.api.getSession({ headers: await headers() });
+  // const session = await auth.api.getSession({ headers: await headers() });
   // if (!session) redirect("/login");
   // if (session.user.role !== "admin") notFound();
 

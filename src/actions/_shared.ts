@@ -26,5 +26,6 @@ export async function getAdminUser() {
   const session = await auth.api.getSession({ headers: await headers() });
   const user = session?.user;
   if (!user) return null;
-  return String(user.role ?? "").toLowerCase() === "admin" ? user : null;
+  // !!!! user.role error
+  return String(user ?? "").toLowerCase() === "admin" ? user : null;
 }
