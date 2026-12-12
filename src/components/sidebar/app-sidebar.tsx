@@ -69,7 +69,7 @@ const navMain = [
   },
   {
     title: "الإدارة",
-    url: "/admin/users",
+    url: "/admin",
     icon: Shield,
     roles: MANAGEMENT_ROLES,
   },

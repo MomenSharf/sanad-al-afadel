@@ -1,4 +1,5 @@
-
+import { DynamicBreadcrumb } from "@/components/header/dynamic-breadcrumb";
+import { ThemeToggle } from "@/components/header/theme-toggle";
 import { AppSidebar } from "@/components/sidebar/app-sidebar";
 import {
   Breadcrumb,
@@ -19,9 +20,7 @@ interface DashboardLayoutProps {
   children: React.ReactNode;
 }
 
-export default function DashboardLayout({
-  children,
-}: DashboardLayoutProps) {
+export default function DashboardLayout({ children }: DashboardLayoutProps) {
   return (
     <SidebarProvider>
       <AppSidebar role="admin" />
@@ -30,26 +29,11 @@ export default function DashboardLayout({
         <header className="flex h-14 shrink-0 items-center gap-2 border-b px-4">
           <SidebarTrigger className="-ms-1" />
 
-          <Separator
-            orientation="vertical"
-            className="mx-1 h-4"
-          />
+          <DynamicBreadcrumb />
 
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink href="/dashboard">
-                  الرئيسية
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-
-              <BreadcrumbSeparator />
-
-              <BreadcrumbItem>
-                <BreadcrumbPage>لوحة التحكم</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
+          <div className="ms-auto">
+            <ThemeToggle />
+          </div>
         </header>
 
         <main className="flex min-h-0 flex-1 flex-col gap-4 p-4">
