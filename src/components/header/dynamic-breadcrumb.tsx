@@ -38,6 +38,12 @@ const SEGMENT_LABELS: Record<string, string> = {
   "audit-log": "سجل التدقيق",
   settings: "الإعدادات",
 
+  suggestions: "الاقتراحات",
+  "new-suggestion": "إضافة مقترح",
+
+  tools: "الأدوات",
+  solutions: "الحلول",
+
   // Actions
   new: "جديد",
   edit: "تعديل",
