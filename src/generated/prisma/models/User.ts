@@ -46,7 +46,9 @@ export type UserMinAggregateOutputType = {
   employeeCode: string | null
   phone: string | null
   jobTitle: string | null
-  isActive: boolean | null
+  banned: boolean | null
+  banReason: string | null
+  banExpires: Date | null
   mustChangePassword: boolean | null
   passwordChangedAt: Date | null
   failedLoginAttempts: number | null
@@ -67,7 +69,9 @@ export type UserMaxAggregateOutputType = {
   employeeCode: string | null
   phone: string | null
   jobTitle: string | null
-  isActive: boolean | null
+  banned: boolean | null
+  banReason: string | null
+  banExpires: Date | null
   mustChangePassword: boolean | null
   passwordChangedAt: Date | null
   failedLoginAttempts: number | null
@@ -88,7 +92,9 @@ export type UserCountAggregateOutputType = {
   employeeCode: number
   phone: number
   jobTitle: number
-  isActive: number
+  banned: number
+  banReason: number
+  banExpires: number
   mustChangePassword: number
   passwordChangedAt: number
   failedLoginAttempts: number
@@ -119,7 +125,9 @@ export type UserMinAggregateInputType = {
   employeeCode?: true
   phone?: true
   jobTitle?: true
-  isActive?: true
+  banned?: true
+  banReason?: true
+  banExpires?: true
   mustChangePassword?: true
   passwordChangedAt?: true
   failedLoginAttempts?: true
@@ -140,7 +148,9 @@ export type UserMaxAggregateInputType = {
   employeeCode?: true
   phone?: true
   jobTitle?: true
-  isActive?: true
+  banned?: true
+  banReason?: true
+  banExpires?: true
   mustChangePassword?: true
   passwordChangedAt?: true
   failedLoginAttempts?: true
@@ -161,7 +171,9 @@ export type UserCountAggregateInputType = {
   employeeCode?: true
   phone?: true
   jobTitle?: true
-  isActive?: true
+  banned?: true
+  banReason?: true
+  banExpires?: true
   mustChangePassword?: true
   passwordChangedAt?: true
   failedLoginAttempts?: true
@@ -269,7 +281,9 @@ export type UserGroupByOutputType = {
   employeeCode: string | null
   phone: string | null
   jobTitle: string | null
-  isActive: boolean
+  banned: boolean
+  banReason: string | null
+  banExpires: Date | null
   mustChangePassword: boolean
   passwordChangedAt: Date | null
   failedLoginAttempts: number
@@ -313,7 +327,9 @@ export type UserWhereInput = {
   employeeCode?: Prisma.StringNullableFilter<"User"> | string | null
   phone?: Prisma.StringNullableFilter<"User"> | string | null
   jobTitle?: Prisma.StringNullableFilter<"User"> | string | null
-  isActive?: Prisma.BoolFilter<"User"> | boolean
+  banned?: Prisma.BoolFilter<"User"> | boolean
+  banReason?: Prisma.StringNullableFilter<"User"> | string | null
+  banExpires?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   mustChangePassword?: Prisma.BoolFilter<"User"> | boolean
   passwordChangedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   failedLoginAttempts?: Prisma.IntFilter<"User"> | number
@@ -340,7 +356,9 @@ export type UserOrderByWithRelationInput = {
   employeeCode?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   jobTitle?: Prisma.SortOrderInput | Prisma.SortOrder
-  isActive?: Prisma.SortOrder
+  banned?: Prisma.SortOrder
+  banReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  banExpires?: Prisma.SortOrderInput | Prisma.SortOrder
   mustChangePassword?: Prisma.SortOrder
   passwordChangedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   failedLoginAttempts?: Prisma.SortOrder
@@ -370,7 +388,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   phone?: Prisma.StringNullableFilter<"User"> | string | null
   jobTitle?: Prisma.StringNullableFilter<"User"> | string | null
-  isActive?: Prisma.BoolFilter<"User"> | boolean
+  banned?: Prisma.BoolFilter<"User"> | boolean
+  banReason?: Prisma.StringNullableFilter<"User"> | string | null
+  banExpires?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   mustChangePassword?: Prisma.BoolFilter<"User"> | boolean
   passwordChangedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   failedLoginAttempts?: Prisma.IntFilter<"User"> | number
@@ -397,7 +417,9 @@ export type UserOrderByWithAggregationInput = {
   employeeCode?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   jobTitle?: Prisma.SortOrderInput | Prisma.SortOrder
-  isActive?: Prisma.SortOrder
+  banned?: Prisma.SortOrder
+  banReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  banExpires?: Prisma.SortOrderInput | Prisma.SortOrder
   mustChangePassword?: Prisma.SortOrder
   passwordChangedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   failedLoginAttempts?: Prisma.SortOrder
@@ -426,7 +448,9 @@ export type UserScalarWhereWithAggregatesInput = {
   employeeCode?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   phone?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   jobTitle?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
-  isActive?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  banned?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  banReason?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  banExpires?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   mustChangePassword?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   passwordChangedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   failedLoginAttempts?: Prisma.IntWithAggregatesFilter<"User"> | number
@@ -447,7 +471,9 @@ export type UserCreateInput = {
   employeeCode?: string | null
   phone?: string | null
   jobTitle?: string | null
-  isActive?: boolean
+  banned?: boolean
+  banReason?: string | null
+  banExpires?: Date | string | null
   mustChangePassword?: boolean
   passwordChangedAt?: Date | string | null
   failedLoginAttempts?: number
@@ -473,7 +499,9 @@ export type UserUncheckedCreateInput = {
   employeeCode?: string | null
   phone?: string | null
   jobTitle?: string | null
-  isActive?: boolean
+  banned?: boolean
+  banReason?: string | null
+  banExpires?: Date | string | null
   mustChangePassword?: boolean
   passwordChangedAt?: Date | string | null
   failedLoginAttempts?: number
@@ -499,7 +527,9 @@ export type UserUpdateInput = {
   employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -525,7 +555,9 @@ export type UserUncheckedUpdateInput = {
   employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -551,7 +583,9 @@ export type UserCreateManyInput = {
   employeeCode?: string | null
   phone?: string | null
   jobTitle?: string | null
-  isActive?: boolean
+  banned?: boolean
+  banReason?: string | null
+  banExpires?: Date | string | null
   mustChangePassword?: boolean
   passwordChangedAt?: Date | string | null
   failedLoginAttempts?: number
@@ -572,7 +606,9 @@ export type UserUpdateManyMutationInput = {
   employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -592,7 +628,9 @@ export type UserUncheckedUpdateManyInput = {
   employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -613,7 +651,9 @@ export type UserCountOrderByAggregateInput = {
   employeeCode?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   jobTitle?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
+  banned?: Prisma.SortOrder
+  banReason?: Prisma.SortOrder
+  banExpires?: Prisma.SortOrder
   mustChangePassword?: Prisma.SortOrder
   passwordChangedAt?: Prisma.SortOrder
   failedLoginAttempts?: Prisma.SortOrder
@@ -638,7 +678,9 @@ export type UserMaxOrderByAggregateInput = {
   employeeCode?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   jobTitle?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
+  banned?: Prisma.SortOrder
+  banReason?: Prisma.SortOrder
+  banExpires?: Prisma.SortOrder
   mustChangePassword?: Prisma.SortOrder
   passwordChangedAt?: Prisma.SortOrder
   failedLoginAttempts?: Prisma.SortOrder
@@ -659,7 +701,9 @@ export type UserMinOrderByAggregateInput = {
   employeeCode?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   jobTitle?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
+  banned?: Prisma.SortOrder
+  banReason?: Prisma.SortOrder
+  banExpires?: Prisma.SortOrder
   mustChangePassword?: Prisma.SortOrder
   passwordChangedAt?: Prisma.SortOrder
   failedLoginAttempts?: Prisma.SortOrder
@@ -850,7 +894,9 @@ export type UserCreateWithoutSessionsInput = {
   employeeCode?: string | null
   phone?: string | null
   jobTitle?: string | null
-  isActive?: boolean
+  banned?: boolean
+  banReason?: string | null
+  banExpires?: Date | string | null
   mustChangePassword?: boolean
   passwordChangedAt?: Date | string | null
   failedLoginAttempts?: number
@@ -875,7 +921,9 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   employeeCode?: string | null
   phone?: string | null
   jobTitle?: string | null
-  isActive?: boolean
+  banned?: boolean
+  banReason?: string | null
+  banExpires?: Date | string | null
   mustChangePassword?: boolean
   passwordChangedAt?: Date | string | null
   failedLoginAttempts?: number
@@ -916,7 +964,9 @@ export type UserUpdateWithoutSessionsInput = {
   employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -941,7 +991,9 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -966,7 +1018,9 @@ export type UserCreateWithoutAccountsInput = {
   employeeCode?: string | null
   phone?: string | null
   jobTitle?: string | null
-  isActive?: boolean
+  banned?: boolean
+  banReason?: string | null
+  banExpires?: Date | string | null
   mustChangePassword?: boolean
   passwordChangedAt?: Date | string | null
   failedLoginAttempts?: number
@@ -991,7 +1045,9 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   employeeCode?: string | null
   phone?: string | null
   jobTitle?: string | null
-  isActive?: boolean
+  banned?: boolean
+  banReason?: string | null
+  banExpires?: Date | string | null
   mustChangePassword?: boolean
   passwordChangedAt?: Date | string | null
   failedLoginAttempts?: number
@@ -1032,7 +1088,9 @@ export type UserUpdateWithoutAccountsInput = {
   employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1057,7 +1115,9 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1082,7 +1142,9 @@ export type UserCreateWithoutSupervisedTeamsInput = {
   employeeCode?: string | null
   phone?: string | null
   jobTitle?: string | null
-  isActive?: boolean
+  banned?: boolean
+  banReason?: string | null
+  banExpires?: Date | string | null
   mustChangePassword?: boolean
   passwordChangedAt?: Date | string | null
   failedLoginAttempts?: number
@@ -1107,7 +1169,9 @@ export type UserUncheckedCreateWithoutSupervisedTeamsInput = {
   employeeCode?: string | null
   phone?: string | null
   jobTitle?: string | null
-  isActive?: boolean
+  banned?: boolean
+  banReason?: string | null
+  banExpires?: Date | string | null
   mustChangePassword?: boolean
   passwordChangedAt?: Date | string | null
   failedLoginAttempts?: number
@@ -1137,7 +1201,9 @@ export type UserCreateWithoutTeamInput = {
   employeeCode?: string | null
   phone?: string | null
   jobTitle?: string | null
-  isActive?: boolean
+  banned?: boolean
+  banReason?: string | null
+  banExpires?: Date | string | null
   mustChangePassword?: boolean
   passwordChangedAt?: Date | string | null
   failedLoginAttempts?: number
@@ -1162,7 +1228,9 @@ export type UserUncheckedCreateWithoutTeamInput = {
   employeeCode?: string | null
   phone?: string | null
   jobTitle?: string | null
-  isActive?: boolean
+  banned?: boolean
+  banReason?: string | null
+  banExpires?: Date | string | null
   mustChangePassword?: boolean
   passwordChangedAt?: Date | string | null
   failedLoginAttempts?: number
@@ -1208,7 +1276,9 @@ export type UserUpdateWithoutSupervisedTeamsInput = {
   employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1233,7 +1303,9 @@ export type UserUncheckedUpdateWithoutSupervisedTeamsInput = {
   employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1277,7 +1349,9 @@ export type UserScalarWhereInput = {
   employeeCode?: Prisma.StringNullableFilter<"User"> | string | null
   phone?: Prisma.StringNullableFilter<"User"> | string | null
   jobTitle?: Prisma.StringNullableFilter<"User"> | string | null
-  isActive?: Prisma.BoolFilter<"User"> | boolean
+  banned?: Prisma.BoolFilter<"User"> | boolean
+  banReason?: Prisma.StringNullableFilter<"User"> | string | null
+  banExpires?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   mustChangePassword?: Prisma.BoolFilter<"User"> | boolean
   passwordChangedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   failedLoginAttempts?: Prisma.IntFilter<"User"> | number
@@ -1298,7 +1372,9 @@ export type UserCreateWithoutAuditLogsInput = {
   employeeCode?: string | null
   phone?: string | null
   jobTitle?: string | null
-  isActive?: boolean
+  banned?: boolean
+  banReason?: string | null
+  banExpires?: Date | string | null
   mustChangePassword?: boolean
   passwordChangedAt?: Date | string | null
   failedLoginAttempts?: number
@@ -1323,7 +1399,9 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   employeeCode?: string | null
   phone?: string | null
   jobTitle?: string | null
-  isActive?: boolean
+  banned?: boolean
+  banReason?: string | null
+  banExpires?: Date | string | null
   mustChangePassword?: boolean
   passwordChangedAt?: Date | string | null
   failedLoginAttempts?: number
@@ -1364,7 +1442,9 @@ export type UserUpdateWithoutAuditLogsInput = {
   employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1389,7 +1469,9 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1414,7 +1496,9 @@ export type UserCreateWithoutImportJobsInput = {
   employeeCode?: string | null
   phone?: string | null
   jobTitle?: string | null
-  isActive?: boolean
+  banned?: boolean
+  banReason?: string | null
+  banExpires?: Date | string | null
   mustChangePassword?: boolean
   passwordChangedAt?: Date | string | null
   failedLoginAttempts?: number
@@ -1439,7 +1523,9 @@ export type UserUncheckedCreateWithoutImportJobsInput = {
   employeeCode?: string | null
   phone?: string | null
   jobTitle?: string | null
-  isActive?: boolean
+  banned?: boolean
+  banReason?: string | null
+  banExpires?: Date | string | null
   mustChangePassword?: boolean
   passwordChangedAt?: Date | string | null
   failedLoginAttempts?: number
@@ -1480,7 +1566,9 @@ export type UserUpdateWithoutImportJobsInput = {
   employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1505,7 +1593,9 @@ export type UserUncheckedUpdateWithoutImportJobsInput = {
   employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1530,7 +1620,9 @@ export type UserCreateManyTeamInput = {
   employeeCode?: string | null
   phone?: string | null
   jobTitle?: string | null
-  isActive?: boolean
+  banned?: boolean
+  banReason?: string | null
+  banExpires?: Date | string | null
   mustChangePassword?: boolean
   passwordChangedAt?: Date | string | null
   failedLoginAttempts?: number
@@ -1550,7 +1642,9 @@ export type UserUpdateWithoutTeamInput = {
   employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1575,7 +1669,9 @@ export type UserUncheckedUpdateWithoutTeamInput = {
   employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1600,7 +1696,9 @@ export type UserUncheckedUpdateManyWithoutTeamInput = {
   employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1687,7 +1785,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   employeeCode?: boolean
   phone?: boolean
   jobTitle?: boolean
-  isActive?: boolean
+  banned?: boolean
+  banReason?: boolean
+  banExpires?: boolean
   mustChangePassword?: boolean
   passwordChangedAt?: boolean
   failedLoginAttempts?: boolean
@@ -1715,7 +1815,9 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   employeeCode?: boolean
   phone?: boolean
   jobTitle?: boolean
-  isActive?: boolean
+  banned?: boolean
+  banReason?: boolean
+  banExpires?: boolean
   mustChangePassword?: boolean
   passwordChangedAt?: boolean
   failedLoginAttempts?: boolean
@@ -1737,7 +1839,9 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   employeeCode?: boolean
   phone?: boolean
   jobTitle?: boolean
-  isActive?: boolean
+  banned?: boolean
+  banReason?: boolean
+  banExpires?: boolean
   mustChangePassword?: boolean
   passwordChangedAt?: boolean
   failedLoginAttempts?: boolean
@@ -1759,7 +1863,9 @@ export type UserSelectScalar = {
   employeeCode?: boolean
   phone?: boolean
   jobTitle?: boolean
-  isActive?: boolean
+  banned?: boolean
+  banReason?: boolean
+  banExpires?: boolean
   mustChangePassword?: boolean
   passwordChangedAt?: boolean
   failedLoginAttempts?: boolean
@@ -1768,7 +1874,7 @@ export type UserSelectScalar = {
   teamId?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "emailVerified" | "image" | "createdAt" | "updatedAt" | "role" | "employeeCode" | "phone" | "jobTitle" | "isActive" | "mustChangePassword" | "passwordChangedAt" | "failedLoginAttempts" | "lockedUntil" | "lastLoginAt" | "teamId", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "emailVerified" | "image" | "createdAt" | "updatedAt" | "role" | "employeeCode" | "phone" | "jobTitle" | "banned" | "banReason" | "banExpires" | "mustChangePassword" | "passwordChangedAt" | "failedLoginAttempts" | "lockedUntil" | "lastLoginAt" | "teamId", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   team?: boolean | Prisma.User$teamArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
@@ -1807,7 +1913,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     employeeCode: string | null
     phone: string | null
     jobTitle: string | null
-    isActive: boolean
+    banned: boolean
+    banReason: string | null
+    banExpires: Date | null
     mustChangePassword: boolean
     passwordChangedAt: Date | null
     failedLoginAttempts: number
@@ -2254,7 +2362,9 @@ export interface UserFieldRefs {
   readonly employeeCode: Prisma.FieldRef<"User", 'String'>
   readonly phone: Prisma.FieldRef<"User", 'String'>
   readonly jobTitle: Prisma.FieldRef<"User", 'String'>
-  readonly isActive: Prisma.FieldRef<"User", 'Boolean'>
+  readonly banned: Prisma.FieldRef<"User", 'Boolean'>
+  readonly banReason: Prisma.FieldRef<"User", 'String'>
+  readonly banExpires: Prisma.FieldRef<"User", 'DateTime'>
   readonly mustChangePassword: Prisma.FieldRef<"User", 'Boolean'>
   readonly passwordChangedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly failedLoginAttempts: Prisma.FieldRef<"User", 'Int'>

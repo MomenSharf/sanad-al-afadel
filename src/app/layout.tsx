@@ -4,9 +4,13 @@ import { Cairo, Inter } from "next/font/google";
 import { AppProviders } from "@/components/providers/app-providers";
 
 import "./globals.css";
+
+import { redirect } from "next/navigation";
+
+import { getSessionUser } from "@/lib/auth/session";
 import { cn } from "@/lib/utils";
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'});
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
@@ -18,13 +22,27 @@ export const metadata: Metadata = {
   description: "النظام الداخلي لإدارة العمليات",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const user = getSessionUser();
+
+  if (!user) {
+    redirect("/login");
+  }
+
+  console.log(user);
+  
+  
   return (
-    <html lang="ar" dir="rtl" suppressHydrationWarning className={cn("font-sans", inter.className)}>
+    <html
+      lang="ar"
+      dir="rtl"
+      suppressHydrationWarning
+      className={cn("font-sans", inter.className)}
+    >
       <body className={`${cairo.className} font-sans antialiased`}>
         <AppProviders>{children}</AppProviders>
       </body>

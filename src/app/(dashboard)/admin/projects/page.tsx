@@ -1,37 +1,25 @@
-import { FolderPlus, FolderKanban } from "lucide-react";
+import { BriefcaseBusiness, FolderKanban, Plus } from "lucide-react";
 import Link from "next/link";
 
-import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
+import { Button } from "@/components/ui/button";
 
 export default function ProjectsPage() {
   return (
-    <div className="space-y-6">
-      <PageHeader
-        title="المشاريع"
-        description="إدارة المشاريع وتنظيم الفرق المرتبطة بكل مشروع."
-        icon={FolderKanban}
+  
+      <EmptyState
+        icon={<BriefcaseBusiness />}
+        title="لا توجد مشاريع بعد"
+        description="ابدأ بإنشاء مشروع جديد لإدارة أعمالك."
+        action={
+          <Button asChild>
+            <Link href="/projects/new-project">
+              <Plus />
+              إنشاء مشروع
+            </Link>
+          </Button>
+        }
       />
-
-      <div className="flex min-h-64 flex-col items-center justify-center gap-4 rounded-xl border border-dashed p-6 text-center">
-        <div className="flex size-12 items-center justify-center rounded-full bg-muted">
-          <FolderKanban className="size-6 text-muted-foreground" />
-        </div>
-
-        <div className="space-y-1">
-          <h3 className="font-semibold">لا توجد مشاريع بعد</h3>
-          <p className="text-sm text-muted-foreground">
-            ابدأ بإنشاء مشروع جديد وتنظيم الفرق المشاركة فيه.
-          </p>
-        </div>
-
-        <Button asChild>
-          <Link href="/projects/new-project">
-            <FolderPlus className="size-4" />
-            إنشاء مشروع
-          </Link>
-        </Button>
-      </div>
-    </div>
   );
 }

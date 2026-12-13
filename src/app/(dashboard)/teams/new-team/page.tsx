@@ -1,6 +1,5 @@
 import { UsersRound } from "lucide-react";
 
-import { NewProjectCard } from "@/components/admin/new-project-card";
 import { NewTeamCard } from "@/components/admin/new-team-card";
 import { PageHeader } from "@/components/shared/page-header";
 

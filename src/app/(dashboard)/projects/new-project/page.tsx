@@ -3,10 +3,10 @@ import { notFound } from "next/navigation";
 import { ArrowRight, FolderPlus } from "lucide-react";
 
 import { getAdminUser } from "@/actions/_shared";
-import { NewProjectCard } from "@/components/admin/new-project-card";
 import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
 import prisma from "@/lib/prisma";
+import { NewProjectCard } from "@/components/admin/new-project-card";
 
 export const metadata = { title: "مشروع جديد | سند الأفاضل" };
 

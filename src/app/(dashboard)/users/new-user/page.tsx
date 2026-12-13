@@ -26,7 +26,7 @@ export default async function NewUserPage() {
   // });
 
   return (
-    <div className="space-y-6 p-6">
+    <div className="mx-auto w-full max-w-3xl space-y-6 p-6">
       <PageHeader
         title="إضافة مستخدم جديد"
         description="إنشاء حساب جديد وتحديد بيانات المستخدم وصلاحياته داخل النظام."
@@ -35,9 +35,7 @@ export default async function NewUserPage() {
         backLabel="العودة إلى المستخدمين"
       />
 
-      <div className="max-w-3xl mx-auto">
-        <NewUserCard teams={[]} />
-      </div>
+      <NewUserCard teams={[]} />
     </div>
   );
 }

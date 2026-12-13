@@ -56,7 +56,7 @@ export default function Logo({
 
         <span
           className={cn(
-            "mt-1.5 text-xs font-medium text-muted-foreground",
+            "text-xs font-medium text-muted-foreground",
             descriptionClassName,
           )}
         >

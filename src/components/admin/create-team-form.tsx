@@ -1,37 +1,25 @@
 "use client";
 
 import { useTransition } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import type { z } from "zod";
 
-import { teamSchema } from "@/lib/validations/user";
-import { createTeamAction } from "@/actions/teams";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Switch } from "@/components/ui/switch";
+import { Field, FieldGroup, FieldSeparator } from "@/components/ui/field";
 import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-  FieldSeparator,
-} from "@/components/ui/field";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+  FormInput,
+  FormSelect,
+  FormSwitch,
+  FormTextarea,
+} from "@/components/form-fields";
+import { createTeamSchema } from "@/lib/validations/team";
+import { createTeamAction } from "@/actions/team-actions";
 
-type TeamInput = z.input<typeof teamSchema>;
-type TeamData = z.output<typeof teamSchema>;
+type TeamInput = z.input<typeof createTeamSchema>;
+type TeamData = z.output<typeof createTeamSchema>;
 
 type Props = {
   /** Active users with role SUPERVISOR */
@@ -43,15 +31,19 @@ export function CreateTeamForm({ supervisors, onSuccess }: Props) {
   const [isPending, startTransition] = useTransition();
 
   const form = useForm<TeamInput, unknown, TeamData>({
-    resolver: zodResolver(teamSchema),
+    resolver: zodResolver(createTeamSchema),
     mode: "onTouched",
     defaultValues: {
       name: "",
       description: "",
       supervisorId: "",
-      isActive: true,
     },
   });
+
+  const supervisorOptions = supervisors.map((s) => ({
+    value: s.id,
+    label: s.name,
+  }));
 
   function onSubmit(values: TeamData) {
     startTransition(async () => {
@@ -74,104 +66,47 @@ export function CreateTeamForm({ supervisors, onSuccess }: Props) {
   }
 
   return (
-    <form id="create-team-form" onSubmit={form.handleSubmit(onSubmit)} noValidate>
+    <form
+      id="create-team-form"
+      onSubmit={form.handleSubmit(onSubmit)}
+      noValidate
+    >
       <FieldGroup>
-        <Controller
+        <FormInput
+          control={form.control}
           name="name"
-          control={form.control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={field.name}>اسم الفريق</FieldLabel>
-              <Input
-                {...field}
-                id={field.name}
-                aria-invalid={fieldState.invalid}
-                placeholder="مثال: فريق التحصيل - القاهرة"
-                autoComplete="off"
-              />
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
+          label="اسم الفريق"
+          placeholder="مثال: فريق التحصيل - القاهرة"
         />
 
-        <Controller
+        <FormSelect
+          control={form.control}
           name="supervisorId"
-          control={form.control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={field.name}>المشرف المسؤول</FieldLabel>
-              <Select
-                name={field.name}
-                value={field.value}
-                onValueChange={field.onChange}
-                disabled={supervisors.length === 0}
-              >
-                <SelectTrigger
-                  id={field.name}
-                  aria-invalid={fieldState.invalid}
-                  className="w-full"
-                  onBlur={field.onBlur}
-                >
-                  <SelectValue placeholder="اختر المشرف" />
-                </SelectTrigger>
-                <SelectContent>
-                  {supervisors.map((s) => (
-                    <SelectItem key={s.id} value={s.id}>
-                      {s.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <FieldDescription>
-                {supervisors.length === 0
-                  ? "لا يوجد مشرفون نشطون. أنشئ مستخدمًا بصلاحية مشرف أولًا."
-                  : "لكل فريق مشرف واحد، ويمكن للمشرف إدارة عدة فرق."}
-              </FieldDescription>
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
+          label="المشرف المسؤول"
+          placeholder="اختر المشرف"
+          options={supervisorOptions}
+          disabled={supervisors.length === 0}
+          description={
+            supervisors.length === 0
+              ? "لا يوجد مشرفون نشطون. أنشئ مستخدمًا بصلاحية مشرف أولًا."
+              : "لكل فريق مشرف واحد، ويمكن للمشرف إدارة عدة فرق."
+          }
         />
 
-        <Controller
-          name="description"
+        <FormTextarea
           control={form.control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={field.name}>الوصف (اختياري)</FieldLabel>
-              <Textarea
-                {...field}
-                id={field.name}
-                aria-invalid={fieldState.invalid}
-                rows={4}
-                className="resize-none"
-              />
-              <FieldDescription>حتى 500 حرف.</FieldDescription>
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
+          name="description"
+          label="الوصف (اختياري)"
+          description="حتى 500 حرف."
         />
 
         <FieldSeparator />
 
-        <Controller
-          name="isActive"
+        <FormSwitch
           control={form.control}
-          render={({ field, fieldState }) => (
-            <Field orientation="horizontal" data-invalid={fieldState.invalid}>
-              <FieldContent>
-                <FieldLabel htmlFor={field.name}>فريق نشط</FieldLabel>
-                <FieldDescription>
-                  الفرق غير النشطة لا تظهر عند اختيار فرق المشروع.
-                </FieldDescription>
-              </FieldContent>
-              <Switch
-                id={field.name}
-                name={field.name}
-                checked={field.value}
-                onCheckedChange={field.onChange}
-              />
-            </Field>
-          )}
+          name="isActive"
+          label="فريق نشط"
+          description="الفرق غير النشطة لا تظهر عند اختيار فرق المشروع."
         />
 
         <Field orientation="horizontal" className="justify-end">

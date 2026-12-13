@@ -1,22 +1,17 @@
 "use client";
 
 import { useTransition } from "react";
-import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import type { z } from "zod";
 
-import { projectSchema } from "@/lib/validations/user";
-import { createProjectAction } from "@/actions/projects";
-
+import { createProjectAction } from "@/actions/project-actions";
+import { FormInput, FormSwitch, FormTextarea } from "@/components/form-fields";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Switch } from "@/components/ui/switch";
 import {
   Field,
-  FieldContent,
   FieldDescription,
   FieldError,
   FieldGroup,
@@ -25,9 +20,10 @@ import {
   FieldSeparator,
   FieldSet,
 } from "@/components/ui/field";
+import { createProjectSchema } from "@/lib/validations/project";
 
-type ProjectInput = z.input<typeof projectSchema>;
-type ProjectData = z.output<typeof projectSchema>;
+type ProjectInput = z.input<typeof createProjectSchema>;
+type ProjectData = z.output<typeof createProjectSchema>;
 
 type Props = {
   /** Active teams that can be attached to the project */
@@ -39,7 +35,7 @@ export function CreateProjectForm({ teams, onSuccess }: Props) {
   const [isPending, startTransition] = useTransition();
 
   const form = useForm<ProjectInput, unknown, ProjectData>({
-    resolver: zodResolver(projectSchema),
+    resolver: zodResolver(createProjectSchema),
     mode: "onTouched",
     defaultValues: {
       name: "",
@@ -70,45 +66,22 @@ export function CreateProjectForm({ teams, onSuccess }: Props) {
   }
 
   return (
-    <form id="create-project-form" onSubmit={form.handleSubmit(onSubmit)} noValidate>
+    <form
+      id="create-project-form"
+      onSubmit={form.handleSubmit(onSubmit)}
+      noValidate
+    >
       <FieldGroup>
-        <Controller
-          name="name"
-          control={form.control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={field.name}>اسم المشروع</FieldLabel>
-              <Input
-                {...field}
-                id={field.name}
-                aria-invalid={fieldState.invalid}
-                autoComplete="off"
-              />
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
-        />
+        <FormInput control={form.control} name="name" label="اسم المشروع" />
 
-        <Controller
+        <FormTextarea
+          control={form.control}
           name="description"
-          control={form.control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={field.name}>الوصف (اختياري)</FieldLabel>
-              <Textarea
-                {...field}
-                id={field.name}
-                aria-invalid={fieldState.invalid}
-                rows={4}
-                className="resize-none"
-              />
-              <FieldDescription>حتى 500 حرف.</FieldDescription>
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
+          label="الوصف (اختياري)"
+          description="حتى 500 حرف."
         />
 
-        {/* Teams: checkbox group bound to a string[] */}
+        {/* Teams: checkbox group bound to a string[] (no shared component for this yet) */}
         <Controller
           name="teamIds"
           control={form.control}
@@ -126,23 +99,33 @@ export function CreateProjectForm({ teams, onSuccess }: Props) {
               ) : (
                 <FieldGroup className="max-h-60 gap-3 overflow-y-auto rounded-lg border p-4">
                   {teams.map((team) => {
+                    if (!field.value) return null;
+
                     const checked = field.value.includes(team.id);
                     return (
-                      <Field key={team.id} orientation="horizontal" data-invalid={fieldState.invalid}>
+                      <Field
+                        key={team.id}
+                        orientation="horizontal"
+                        data-invalid={fieldState.invalid}
+                      >
                         <Checkbox
                           id={`team-${team.id}`}
                           name={field.name}
                           checked={checked}
                           aria-invalid={fieldState.invalid}
-                          onCheckedChange={(value) =>
+                          onCheckedChange={(value) => {
+                            if (!field.value) return null;
                             field.onChange(
                               value
                                 ? [...field.value, team.id]
                                 : field.value.filter((id) => id !== team.id),
-                            )
-                          }
+                            );
+                          }}
                         />
-                        <FieldLabel htmlFor={`team-${team.id}`} className="font-normal">
+                        <FieldLabel
+                          htmlFor={`team-${team.id}`}
+                          className="font-normal"
+                        >
                           {team.name}
                         </FieldLabel>
                       </Field>
@@ -158,23 +141,11 @@ export function CreateProjectForm({ teams, onSuccess }: Props) {
 
         <FieldSeparator />
 
-        <Controller
-          name="isActive"
+        <FormSwitch
           control={form.control}
-          render={({ field, fieldState }) => (
-            <Field orientation="horizontal" data-invalid={fieldState.invalid}>
-              <FieldContent>
-                <FieldLabel htmlFor={field.name}>مشروع نشط</FieldLabel>
-                <FieldDescription>المشاريع لا تُحذف، بل يتم إيقافها فقط.</FieldDescription>
-              </FieldContent>
-              <Switch
-                id={field.name}
-                name={field.name}
-                checked={field.value}
-                onCheckedChange={field.onChange}
-              />
-            </Field>
-          )}
+          name="isActive"
+          label="مشروع نشط"
+          description="المشاريع لا تُحذف، بل يتم إيقافها فقط."
         />
 
         <Field orientation="horizontal" className="justify-end">

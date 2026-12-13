@@ -59,37 +59,3 @@ export type CreateUserInput = z.input<typeof createUserSchema>;
 
 /** Validated output types. */
 export type CreateUserData = z.output<typeof createUserSchema>;
-
-// ─── الفريق والمشروع ───────────────────────────
-
-export const teamSchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(2, "يجب ألا يقل اسم الفريق عن حرفين")
-    .max(100, "يجب ألا يزيد اسم الفريق عن 100 حرف"),
-
-  description: optionalString(
-    z.string().trim().max(500, "يجب ألا يتجاوز الوصف 500 حرف"),
-  ),
-
-  supervisorId: z.string().min(1, "يرجى اختيار المشرف المسؤول"),
-
-  isActive: z.boolean(),
-});
-
-export const projectSchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(2, "يجب ألا يقل اسم المشروع عن حرفين")
-    .max(100, "يجب ألا يزيد اسم المشروع عن 100 حرف"),
-
-  description: optionalString(
-    z.string().trim().max(500, "يجب ألا يتجاوز الوصف 500 حرف"),
-  ),
-
-  teamIds: z.array(z.string()).min(1, "يجب اختيار فريق واحد على الأقل للمشروع"),
-
-  isActive: z.boolean(),
-});
