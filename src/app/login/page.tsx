@@ -1,22 +1,14 @@
 // src/app/login/page.tsx
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
 
-
-import { auth } from "@/lib/auth";
 import { LoginAside } from "@/components/auth/login-aside";
-import Logo from "@/components/shared/logo";
 import { LoginForm } from "@/components/auth/login-form";
+import Logo from "@/components/shared/logo";
 
 type Props = {
   searchParams: Promise<{ callbackUrl?: string }>;
 };
 
 export default async function LoginPage({ searchParams }: Props) {
-  // Already signed in? Skip the login screen.
-  const session = await auth.api.getSession({ headers: await headers() });
-  if (session) redirect("/");
-
   const { callbackUrl } = await searchParams;
 
   return (

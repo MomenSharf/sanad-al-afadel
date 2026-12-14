@@ -5,9 +5,6 @@ import { AppProviders } from "@/components/providers/app-providers";
 
 import "./globals.css";
 
-import { redirect } from "next/navigation";
-
-import { getSessionUser, requireUser } from "@/lib/auth/session";
 import { cn } from "@/lib/utils";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -27,15 +24,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const user = requireUser();
 
-  if (!user) {
-    redirect("/login");
-  }
-
-  console.log(user);
-  
-  
   return (
     <html
       lang="ar"

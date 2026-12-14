@@ -15,12 +15,22 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
+import { getSessionUser } from "@/lib/auth/session";
+import { redirect } from "next/navigation";
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
 }
 
-export default function DashboardLayout({ children }: DashboardLayoutProps) {
+export default async function DashboardLayout({ children }: DashboardLayoutProps) {
+    const user = await getSessionUser();
+
+  if (!user) redirect("/login");
+
+  if (user.banned) redirect("/account-disabled");
+
+  if (user.mustChangePassword) redirect("/change-password");
+
   return (
     <SidebarProvider>
       <AppSidebar role="admin" />
