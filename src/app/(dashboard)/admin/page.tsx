@@ -11,6 +11,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/shared/page-header";
+import { getOverview } from "@/actions/get-actions";
 
 const stats = [
   {
@@ -54,7 +55,9 @@ const actions = [
   },
 ];
 
-export default function AdminPage() {
+export default async function AdminPage() {
+
+  const overview = await getOverview()
   return (
     <div className="space-y-8">
       <PageHeader

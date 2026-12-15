@@ -23,13 +23,13 @@ interface DashboardLayoutProps {
 }
 
 export default async function DashboardLayout({ children }: DashboardLayoutProps) {
-  //   const user = await getSessionUser();
+    const user = await getSessionUser();
 
-  // if (!user) redirect("/login");
+  if (!user) redirect("/login");
 
-  // if (user.banned) redirect("/account-disabled");
+  if (user.banned) redirect("/account-disabled");
 
-  // if (user.mustChangePassword) redirect("/change-password");
+  if (user.mustChangePassword) redirect("/change-password");
 
   return (
     <SidebarProvider>
