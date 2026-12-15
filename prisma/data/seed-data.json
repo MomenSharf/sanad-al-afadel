@@ -1,0 +1,595 @@
+{
+  "projects": [
+    {
+      "name": "سلام جوال"
+    },
+    {
+      "name": "شركة سلام ( 5G )"
+    },
+    {
+      "name": "شركة سلام ( فايبر )"
+    },
+    {
+      "name": "شركة موبايلي"
+    }
+  ],
+  "teams": [
+    {
+      "name": "شركة موبايلي - ايمن حزام جابر",
+      "supervisorEmail": "11952@qemma.com.sa",
+      "projects": [
+        "شركة موبايلي"
+      ]
+    },
+    {
+      "name": "شركة موبايلي - بسام محمد حسن",
+      "supervisorEmail": "11877@qemma.com.sa",
+      "projects": [
+        "شركة موبايلي"
+      ]
+    },
+    {
+      "name": "شركة سلام ( 5G ) - مهند نجيب عمر فراجي",
+      "supervisorEmail": "2720@qemma.com.sa",
+      "projects": [
+        "شركة سلام ( 5G )"
+      ]
+    },
+    {
+      "name": "شركة سلام ( فايبر ) - مهند نجيب عمر فراجي",
+      "supervisorEmail": "2720@qemma.com.sa",
+      "projects": [
+        "شركة سلام ( فايبر )"
+      ]
+    },
+    {
+      "name": "سلام جوال - مهند نجيب عمر فراجي",
+      "supervisorEmail": "2720@qemma.com.sa",
+      "projects": [
+        "سلام جوال"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "name": "محمود فيض الله",
+      "email": "mahmoud@qemma.com.sa",
+      "emailVerified": true,
+      "role": "MANAGER",
+      "employeeCode": "8669",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": null
+    },
+    {
+      "name": "احمد عباس",
+      "email": "10000@qemma.com.sa",
+      "emailVerified": true,
+      "role": "ADMIN",
+      "employeeCode": "10000",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": null
+    },
+    {
+      "name": "بسام محمد حسن",
+      "email": "11877@qemma.com.sa",
+      "emailVerified": true,
+      "role": "SUPERVISOR",
+      "employeeCode": "11877",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": null
+    },
+    {
+      "name": "مهند نجيب عمر فراجي",
+      "email": "2720@qemma.com.sa",
+      "emailVerified": true,
+      "role": "SUPERVISOR",
+      "employeeCode": "2720",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": null
+    },
+    {
+      "name": "ايمن حزام جابر",
+      "email": "11952@qemma.com.sa",
+      "emailVerified": true,
+      "role": "SUPERVISOR",
+      "employeeCode": "11952",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": null
+    },
+    {
+      "name": "احمد محمد جيمي",
+      "email": "11962@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11962",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة موبايلي - ايمن حزام جابر"
+    },
+    {
+      "name": "ام سلمه نعمان احمد النعمان",
+      "email": "11961@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11961",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة موبايلي - ايمن حزام جابر"
+    },
+    {
+      "name": "حسن خيار محمد نور",
+      "email": "6578@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "6578",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة موبايلي - ايمن حزام جابر"
+    },
+    {
+      "name": "حنان محمد عمر",
+      "email": "11944@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11944",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة موبايلي - ايمن حزام جابر"
+    },
+    {
+      "name": "خالد محمود يوسف",
+      "email": "11867@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11867",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة موبايلي - ايمن حزام جابر"
+    },
+    {
+      "name": "خنساء إدريس صالح",
+      "email": "11909@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11909",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة موبايلي - ايمن حزام جابر"
+    },
+    {
+      "name": "رائد محمد ابراهيم",
+      "email": "11897@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11897",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة موبايلي - ايمن حزام جابر"
+    },
+    {
+      "name": "زهرة إبراهيم نور حسين",
+      "email": "11945@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11945",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة موبايلي - ايمن حزام جابر"
+    },
+    {
+      "name": "عبدالله محمد الامين",
+      "email": "11948@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11948",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة موبايلي - ايمن حزام جابر"
+    },
+    {
+      "name": "مصعب جمال عبدالقادر",
+      "email": "11862@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11862",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة موبايلي - ايمن حزام جابر"
+    },
+    {
+      "name": "نهى سليمان محمد حقوص",
+      "email": "11915@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11915",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة موبايلي - ايمن حزام جابر"
+    },
+    {
+      "name": "احمد اول الخير",
+      "email": "6581@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "6581",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة موبايلي - بسام محمد حسن"
+    },
+    {
+      "name": "حنان أبرار خيار",
+      "email": "11978@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11978",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة موبايلي - بسام محمد حسن"
+    },
+    {
+      "name": "ريم عبدالوهاب أحمد",
+      "email": "11975@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11975",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة موبايلي - بسام محمد حسن"
+    },
+    {
+      "name": "سالم عمر سالمين",
+      "email": "11977@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11977",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة موبايلي - بسام محمد حسن"
+    },
+    {
+      "name": "سبأ أبو عبيدة عمر",
+      "email": "11976@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11976",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة موبايلي - بسام محمد حسن"
+    },
+    {
+      "name": "عبدالقادر سليمان عبدالله",
+      "email": "11899@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11899",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة موبايلي - بسام محمد حسن"
+    },
+    {
+      "name": "عبدالله صادق حسن",
+      "email": "11953@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11953",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة موبايلي - بسام محمد حسن"
+    },
+    {
+      "name": "غيداء مهند محمد",
+      "email": "11949@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11949",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة موبايلي - بسام محمد حسن"
+    },
+    {
+      "name": "فرج عطا ياسين",
+      "email": "11898@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11898",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة موبايلي - بسام محمد حسن"
+    },
+    {
+      "name": "نصرالدين فايد ياسين",
+      "email": "11874@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11874",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة موبايلي - بسام محمد حسن"
+    },
+    {
+      "name": "اسماعيل ادن مكي",
+      "email": "11863@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11863",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة سلام ( 5G ) - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "زيد محمد شاكر",
+      "email": "2778@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "2778",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة سلام ( 5G ) - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "سمر شرف الدين رزق الله",
+      "email": "11971@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11971",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة سلام ( 5G ) - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "عبير عبدالله عبدالقادر",
+      "email": "11956@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11956",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة سلام ( 5G ) - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "يوسف علي إبراهيم الأمين",
+      "email": "11900@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11900",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة سلام ( 5G ) - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "إدريس محمد إدريس",
+      "email": "11972@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11972",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة سلام ( فايبر ) - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "اروى عبدالرحمن محمد",
+      "email": "11994@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11994",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة سلام ( فايبر ) - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "الاء علوي عبدالله",
+      "email": "11957@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11957",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة سلام ( فايبر ) - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "توسل معاذ محمد الدخري",
+      "email": "11955@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11955",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة سلام ( فايبر ) - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "سعيد هاني سعيد بارحمه",
+      "email": "8875@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "8750",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة سلام ( فايبر ) - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "سهيل حسن صراميجو",
+      "email": "11889@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11889",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة سلام ( فايبر ) - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "صباح خالد محمد",
+      "email": "11993@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11993",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة سلام ( فايبر ) - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "عبدالإله نصر الدين",
+      "email": "11931@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11931",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة سلام ( فايبر ) - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "علي عبدالله صالح القاسم",
+      "email": "6571@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "6571",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة سلام ( فايبر ) - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "فيصل ادريس السيد",
+      "email": "11884@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11884",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة سلام ( فايبر ) - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "محمد الشيخ محمد",
+      "email": "11852@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11852",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة سلام ( فايبر ) - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "محمد سمير محمد",
+      "email": "11834@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11834",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة سلام ( فايبر ) - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "محمود عبده محمد مدين",
+      "email": "8743@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "8743",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة سلام ( فايبر ) - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "موسى سعيد غالب",
+      "email": "11974@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11974",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة سلام ( فايبر ) - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "وفاء محمد الفاتح",
+      "email": "11992@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11992",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "شركة سلام ( فايبر ) - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "أحمد محمد طاهر",
+      "email": "11986@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11986",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "سلام جوال - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "اسراء ياسر فتح الرحمن",
+      "email": "11987@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11987",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "سلام جوال - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "أمنية شرف الدين رزق الله",
+      "email": "11984@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11984",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "سلام جوال - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "خالد عبده احمد",
+      "email": "11913@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11913",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "سلام جوال - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "منى نودو بدمانو",
+      "email": "11856@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11856",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "سلام جوال - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "مها حامد محمود",
+      "email": "11983@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11983",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "سلام جوال - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "نهى محمد سليمان",
+      "email": "11985@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11985",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "سلام جوال - مهند نجيب عمر فراجي"
+    },
+    {
+      "name": "هديل سعيد حسن",
+      "email": "11988@qemma.com.sa",
+      "emailVerified": true,
+      "role": "COLLECTOR",
+      "employeeCode": "11988",
+      "banned": false,
+      "mustChangePassword": false,
+      "teamName": "سلام جوال - مهند نجيب عمر فراجي"
+    }
+  ]
+}

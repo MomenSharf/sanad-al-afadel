@@ -14,8 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model ProjectTeam
- * Which teams work on which projects (many-to-many).
- * A user's projects = the projects of their team.
+ * 
  */
 export type ProjectTeamModel = runtime.Types.Result.DefaultSelection<Prisma.$ProjectTeamPayload>
 

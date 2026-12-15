@@ -14,8 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model Team
- * Every team has exactly one supervisor; a supervisor can have many teams.
- * The supervisor must have role SUPERVISOR (enforced in code, not in the DB).
+ * 
  */
 export type TeamModel = runtime.Types.Result.DefaultSelection<Prisma.$TeamPayload>
 

@@ -14,8 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model Project
- * A project has one or more teams (at-least-one rule enforced in code).
- * A team can serve several projects, so a user can be in several projects.
+ * 
  */
 export type ProjectModel = runtime.Types.Result.DefaultSelection<Prisma.$ProjectPayload>
 

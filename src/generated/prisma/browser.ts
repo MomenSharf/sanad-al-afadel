@@ -39,25 +39,22 @@ export type Account = Prisma.AccountModel
 export type Verification = Prisma.VerificationModel
 /**
  * Model RateLimit
- * Better Auth rate limiting, used when rateLimit.storage = "database".
+ * 
  */
 export type RateLimit = Prisma.RateLimitModel
 /**
  * Model Team
- * Every team has exactly one supervisor; a supervisor can have many teams.
- * The supervisor must have role SUPERVISOR (enforced in code, not in the DB).
+ * 
  */
 export type Team = Prisma.TeamModel
 /**
  * Model Project
- * A project has one or more teams (at-least-one rule enforced in code).
- * A team can serve several projects, so a user can be in several projects.
+ * 
  */
 export type Project = Prisma.ProjectModel
 /**
  * Model ProjectTeam
- * Which teams work on which projects (many-to-many).
- * A user's projects = the projects of their team.
+ * 
  */
 export type ProjectTeam = Prisma.ProjectTeamModel
 /**
