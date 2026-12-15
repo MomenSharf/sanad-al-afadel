@@ -8,22 +8,23 @@ import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
 import { auth } from "@/lib/auth"; // Better Auth instance
 
+import { getSessionUser } from "@/lib/auth/session";
 import prisma from "@/lib/prisma";
 
 export const metadata = { title: "New user | Sanad Al-Afadel" };
 
 export default async function NewUserPage() {
   // Admin-only page (also enforce the role inside the server action)
-  // const session = await auth.api.getSession({ headers: await headers() });
-  // if (!session) redirect("/login");
-  // if (session.user.role !== "admin") notFound();
+  const user = await getSessionUser();
+
+  if (!user || user.role !== "ADMIN") notFound();
 
   // Only active teams can be assigned to a new user
-  // const teams = await prisma.team.findMany({
-  //   where: { isActive: true },
-  //   select: { id: true, name: true },
-  //   orderBy: { name: "asc" },
-  // });
+  const teams = await prisma.team.findMany({
+    where: { isActive: true },
+    select: { id: true, name: true },
+    orderBy: { name: "asc" },
+  });
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6 p-6">
@@ -35,7 +36,7 @@ export default async function NewUserPage() {
         backLabel="العودة إلى المستخدمين"
       />
 
-      <NewUserCard teams={[]} />
+      <NewUserCard teams={teams} />
     </div>
   );
 }

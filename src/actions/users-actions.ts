@@ -1,26 +1,36 @@
 // app/users/actions.ts
 "use server";
 
-import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { z } from "zod";
-import { auth } from "@/lib/auth";
-import prisma from "@/lib/prisma";
-import { createUserSchema } from "@/lib/validations/user";
+
 import { createAction } from "@/lib/actions/create-action";
 import { AppError } from "@/lib/actions/errors";
 import type { FieldErrors } from "@/lib/actions/types";
+import { auth } from "@/lib/auth";
+import prisma from "@/lib/prisma";
+import { changePasswordSchema, createUserSchema } from "@/lib/validations/user";
 
 export const createUserAction = createAction(
   { schema: createUserSchema, permission: { user: ["create"] } },
   async ({ input, audit }) => {
     const [emailTaken, codeTaken, team] = await Promise.all([
-      prisma.user.findUnique({ where: { email: input.email }, select: { id: true } }),
+      prisma.user.findUnique({
+        where: { email: input.email },
+        select: { id: true },
+      }),
       input.employeeCode
-        ? prisma.user.findUnique({ where: { employeeCode: input.employeeCode }, select: { id: true } })
+        ? prisma.user.findUnique({
+            where: { employeeCode: input.employeeCode },
+            select: { id: true },
+          })
         : null,
       input.teamId
-        ? prisma.team.findUnique({ where: { id: input.teamId }, select: { isActive: true } })
+        ? prisma.team.findUnique({
+            where: { id: input.teamId },
+            select: { isActive: true },
+          })
         : null,
     ]);
 
@@ -67,14 +77,20 @@ export const setUserActiveAction = createAction(
     }
 
     if (input.active) {
-      await auth.api.unbanUser({ body: { userId: input.userId }, headers: await headers() });
+      await auth.api.unbanUser({
+        body: { userId: input.userId },
+        headers: await headers(),
+      });
     } else {
       // Team.supervisorId is onDelete: Restrict, so reassign teams first
       const teams = await prisma.team.count({
         where: { supervisorId: input.userId, isActive: true },
       });
       if (teams > 0) {
-        throw new AppError("CONFLICT", "يجب نقل الفرق النشطة الخاصة بهذا المشرف أولاً");
+        throw new AppError(
+          "CONFLICT",
+          "يجب نقل الفرق النشطة الخاصة بهذا المشرف أولاً",
+        );
       }
       await auth.api.banUser({
         body: { userId: input.userId, banReason: "تم التعطيل بواسطة المسؤول" },
@@ -92,4 +108,36 @@ export const setUserActiveAction = createAction(
   },
 );
 
+export const changePasswordAction = createAction(
+  { schema: changePasswordSchema },
+  async ({ input, user: actor, audit }) => {
+    try {
+      await auth.api.changePassword({
+        body: {
+          currentPassword: input.currentPassword,
+          newPassword: input.newPassword,
+          revokeOtherSessions: true,
+        },
+        headers: await headers(),
+      });
+    } catch {
+      throw new AppError("VALIDATION", "يرجى تصحيح الحقول المحددة", {
+        currentPassword: "كلمة المرور الحالية غير صحيحة",
+        
+      });
+    }
 
+    // clear the forced-change flag
+    await prisma.user.update({
+      where: { id: actor.id },
+      data: { mustChangePassword: false },
+    });
+
+    audit({
+      action: "user.change_password",
+      entityType: "User",
+      entityId: actor.id,
+    });
+    return { userId: actor.id };
+  },
+);

@@ -36,6 +36,7 @@ import { DataTableToolbar } from "./data-table-toolbar"
 import { exportToCsv } from "./export-csv"
 import { defaultLabels } from "./labels"
 import type { DataTableLabels, DataTableProps, DataTableState } from "./types"
+import { exportToExcel } from "./export-to-excel"
 
 const alignClass = {
   start: "text-start",
@@ -217,15 +218,16 @@ export function DataTable<T>({
 
   /* -------------------------------- export -------------------------------- */
 
-  const handleExport = () => {
-    const visible = new Set(table.getVisibleLeafColumns().map((c) => c.id))
-    const rows = table.getPrePaginationRowModel().rows.map((r) => r.original)
-    exportToCsv(
-      rows,
-      columns.filter((c) => visible.has(c.key)),
-      exportFileName
-    )
-  }
+const handleExport = async () => {
+  const visible = new Set(table.getVisibleLeafColumns().map((c) => c.id))
+  const rows = table.getPrePaginationRowModel().rows.map((r) => r.original)
+  await exportToExcel(
+    rows,
+    columns.filter((c) => visible.has(c.key)),
+    exportFileName,
+    { rtl: true } // drop this if your sheets are LTR
+  )
+}
 
   /* --------------------------------- render ------------------------------- */
 

@@ -14,8 +14,8 @@ import {
   Wrench,
 } from "lucide-react";
 
-import { NavMain } from "@/components/sidebar/nav-main";
 import { NavProjects } from "@/components/nav-projects";
+import { NavMain } from "@/components/sidebar/nav-main";
 import { NavUser } from "@/components/sidebar/nav-user";
 import { TeamSwitcher } from "@/components/team-switcher";
 import {
@@ -91,12 +91,6 @@ const navMain = [
     icon: MessageSquarePlus,
     roles: ALL_ROLES,
   },
-  {
-    title: "الإعدادات",
-    url: "/settings",
-    icon: Settings2,
-    roles: ALL_ROLES,
-  },
 ] satisfies SidebarItem[];
 
 // ─── Role Filtering ────────────────────────────────────
@@ -132,7 +126,7 @@ export function AppSidebar({ role, ...props }: AppSidebarProps) {
       </SidebarContent>
 
       <SidebarFooter>
-        <NavUser user={user} />
+        <NavUser />
       </SidebarFooter>
 
       <SidebarRail />
