@@ -53,7 +53,7 @@ export const createUserAction = createAction(
           phone: input.phone,
           jobTitle: input.jobTitle,
           teamId: input.teamId,
-          mustChangePassword: true, // forced change on first login
+          isActive: input.isActive, 
         },
       },
       headers: await headers(),

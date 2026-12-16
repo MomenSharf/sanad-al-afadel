@@ -26,12 +26,6 @@ export const auth = betterAuth({
       phone: { type: "string", required: false, input: false },
       jobTitle: { type: "string", required: false, input: false },
       teamId: { type: "string", required: false, input: false },
-      mustChangePassword: {
-        type: "boolean",
-        required: false,
-        input: false,
-        defaultValue: true,
-      },
     },
   },
 

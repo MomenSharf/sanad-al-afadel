@@ -50,8 +50,6 @@ export const createUserSchema = z.object({
   teamId: optionalString(z.string().min(1, "يرجى اختيار الفريق")),
 
   isActive: z.boolean(),
-
-  mustChangePassword: z.boolean(),
 });
 
 export const changePasswordSchema = z

@@ -27,9 +27,7 @@ export default async function DashboardLayout({ children }: DashboardLayoutProps
 
   if (!user) redirect("/login");
 
-  if (user.banned) redirect("/account-disabled");
 
-  if (user.mustChangePassword) redirect("/change-password");
 
   return (
     <SidebarProvider>

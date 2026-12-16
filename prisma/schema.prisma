@@ -54,17 +54,13 @@ model User {
   role Role @default(COLLECTOR) // least privilege by default
 
   // Employee profile
-  employeeCode String? // CRM employee ID, used to match imported CRM data
+  employeeCode String?
   phone        String?
   jobTitle     String?
 
-  // Account state (users are deactivated, never deleted)
-  banned     Boolean   @default(false)
-  banReason  String?
-  banExpires DateTime? @db.Timestamptz(3)
+  isActive Boolean @default(true)
 
   // Password / login security
-  mustChangePassword  Boolean   @default(true) // force change on first login and after admin reset
   passwordChangedAt   DateTime? @db.Timestamptz(3)
   failedLoginAttempts Int       @default(0)
   lockedUntil         DateTime? @db.Timestamptz(3)
@@ -81,10 +77,14 @@ model User {
   auditLogs       AuditLog[]
   importJobs      ImportJob[]
 
+  banned     Boolean?  @default(false)
+  banReason  String?
+  banExpires DateTime?
+
   @@unique([email])
   @@unique([employeeCode])
   @@index([teamId])
-  @@index([role, banned])
+  @@index([role, isActive])
   @@map("user")
 }
 

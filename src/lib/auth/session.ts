@@ -20,13 +20,8 @@ export async function getSessionUser() {
 export async function requireUser(opts?: { allowPasswordChange?: boolean }) {
   const user = await getSessionUser();
   if (!user) throw new AppError("UNAUTHENTICATED", "Please sign in");
-  if (user.banned) throw new AppError("FORBIDDEN", "Your account is disabled");
-  if (user.mustChangePassword && !opts?.allowPasswordChange) {
-    throw new AppError(
-      "PASSWORD_CHANGE_REQUIRED",
-      "You must change your password first",
-    );
-  }
+  if (user.isActive) throw new AppError("FORBIDDEN", "Your account is disabled");
+ 
   return user;
 }
 

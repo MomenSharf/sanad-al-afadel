@@ -1,13 +1,16 @@
 // src/actions/auth-actions.ts
 "use server";
 
-import { APIError } from "better-auth/api";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { APIError } from "better-auth/api";
 
-import { auth } from "@/lib/auth";
 import type { FieldErrors } from "@/lib/actions/types";
-import { loginSchema, type LoginInput } from "@/lib/validations/auth-validation";
+import { auth } from "@/lib/auth";
+import {
+  loginSchema,
+  type LoginInput,
+} from "@/lib/validations/auth-validation";
 
 type LoginFailure = {
   ok: false;
@@ -16,7 +19,6 @@ type LoginFailure = {
 };
 
 const HOME_PATH = "/";
-const CHANGE_PASSWORD_PATH = "/change-password";
 
 /** Only allow same-site relative paths (blocks open redirects). */
 function safeRedirect(path?: string) {
@@ -50,17 +52,12 @@ export async function loginAction(
     return { ok: false, message: "يرجى تصحيح الحقول المحددة", fieldErrors };
   }
 
-  let mustChangePassword = false;
-
   try {
-    const result = await auth.api.signInEmail({
+    await auth.api.signInEmail({
       body: { email: parsed.data.email, password: parsed.data.password },
       // Forward headers so the rate limiter can see the client IP
       headers: await headers(),
     });
-    mustChangePassword =
-      (result.user as { mustChangePassword?: boolean }).mustChangePassword ===
-      true;
   } catch (error) {
     if (error instanceof APIError) {
       const code = (error.body as { code?: string } | undefined)?.code;
@@ -90,5 +87,5 @@ export async function loginAction(
   }
 
   // redirect() throws, so it must stay outside the try/catch
-  redirect(mustChangePassword ? CHANGE_PASSWORD_PATH : safeRedirect(redirectTo));
+  redirect(safeRedirect(redirectTo));
 }

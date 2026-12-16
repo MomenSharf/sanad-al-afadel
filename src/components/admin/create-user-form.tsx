@@ -54,7 +54,6 @@ export function CreateUserForm({ teams, onSuccess }: Props) {
       jobTitle: "",
       teamId: "",
       isActive: true,
-      mustChangePassword: true,
     },
   });
 
@@ -174,12 +173,6 @@ export function CreateUserForm({ teams, onSuccess }: Props) {
           name="isActive"
           label="حساب نشط"
           description="عند تعطيل الحساب، لن يتمكن المستخدم من تسجيل الدخول."
-        />
-        <FormSwitch
-          control={control}
-          name="mustChangePassword"
-          label="إلزام المستخدم بتغيير كلمة المرور"
-          description="سيُطلب من المستخدم تعيين كلمة مرور جديدة عند تسجيل الدخول لأول مرة."
         />
 
         {/* Actions */}
