@@ -28,7 +28,7 @@ export default async function DashboardLayout({
 }: DashboardLayoutProps) {
   const user = await getSessionUser();
 
-  // if (!user) redirect("/login");
+  if (!user) redirect("/login");
 
   return (
     <SidebarProvider>
