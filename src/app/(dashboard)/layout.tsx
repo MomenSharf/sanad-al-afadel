@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+
 import { DynamicBreadcrumb } from "@/components/header/dynamic-breadcrumb";
 import { ThemeToggle } from "@/components/header/theme-toggle";
 import { AppSidebar } from "@/components/sidebar/app-sidebar";
@@ -15,19 +17,18 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { getSessionUser } from "@/lib/auth/session";
-import { redirect } from "next/navigation";
+import { getSessionUser } from "@/lib/auth-lib/session";
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
 }
 
-export default async function DashboardLayout({ children }: DashboardLayoutProps) {
-    const user = await getSessionUser();
+export default async function DashboardLayout({
+  children,
+}: DashboardLayoutProps) {
+  const user = await getSessionUser();
 
-  if (!user) redirect("/login");
-
-
+  // if (!user) redirect("/login");
 
   return (
     <SidebarProvider>

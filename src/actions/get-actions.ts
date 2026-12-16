@@ -3,10 +3,11 @@
 
 import { headers } from "next/headers";
 import { z } from "zod";
-import { auth } from "@/lib/auth";
-import prisma from "@/lib/prisma";
+
 import type { Prisma } from "@/generated/prisma/client";
 import { Role } from "@/generated/prisma/enums";
+import { auth } from "@/lib/auth-lib/auth";
+import prisma from "@/lib/prisma";
 
 /* ───────── Current user ───────── */
 
@@ -26,7 +27,8 @@ const isAll = (a: Actor) => a.role === Role.ADMIN || a.role === Role.MANAGER;
 
 function userScope(a: Actor): Prisma.UserWhereInput {
   if (isAll(a)) return {};
-  if (a.role === Role.SUPERVISOR) return { OR: [{ id: a.id }, { team: { supervisorId: a.id } }] };
+  if (a.role === Role.SUPERVISOR)
+    return { OR: [{ id: a.id }, { team: { supervisorId: a.id } }] };
   return { id: a.id }; // collector: only themselves
 }
 
@@ -130,20 +132,25 @@ export async function getOverview() {
   const actor = await getActor();
 
   const userWhere = userScope(actor);
-  const teamWhere: Prisma.TeamWhereInput = { AND: [teamScope(actor), { isActive: true }] };
-  const projectWhere: Prisma.ProjectWhereInput = { AND: [projectScope(actor), { isActive: true }] };
+  const teamWhere: Prisma.TeamWhereInput = {
+    AND: [teamScope(actor), { isActive: true }],
+  };
+  const projectWhere: Prisma.ProjectWhereInput = {
+    AND: [projectScope(actor), { isActive: true }],
+  };
 
-  const [activeUsers, inactiveUsers, byRole, teams, projects] = await Promise.all([
-    prisma.user.count({ where: { AND: [userWhere, { banned: false }] } }),
-    prisma.user.count({ where: { AND: [userWhere, { banned: true }] } }),
-    prisma.user.groupBy({
-      by: ["role"],
-      where: { AND: [userWhere, { banned: false }] },
-      _count: { _all: true },
-    }),
-    prisma.team.count({ where: teamWhere }),
-    prisma.project.count({ where: projectWhere }),
-  ]);
+  const [activeUsers, inactiveUsers, byRole, teams, projects] =
+    await Promise.all([
+      prisma.user.count({ where: { AND: [userWhere, { banned: false }] } }),
+      prisma.user.count({ where: { AND: [userWhere, { banned: true }] } }),
+      prisma.user.groupBy({
+        by: ["role"],
+        where: { AND: [userWhere, { banned: false }] },
+        _count: { _all: true },
+      }),
+      prisma.team.count({ where: teamWhere }),
+      prisma.project.count({ where: projectWhere }),
+    ]);
 
   return {
     users: {
@@ -151,9 +158,9 @@ export async function getOverview() {
       active: activeUsers,
       inactive: inactiveUsers,
       // { ADMIN: 1, SUPERVISOR: 3, COLLECTOR: 49, ... } for active users
-      byRole: Object.fromEntries(byRole.map((r) => [r.role, r._count._all])) as Partial<
-        Record<Role, number>
-      >,
+      byRole: Object.fromEntries(
+        byRole.map((r) => [r.role, r._count._all]),
+      ) as Partial<Record<Role, number>>,
     },
     teams,
     projects,

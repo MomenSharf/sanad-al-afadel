@@ -1,7 +1,7 @@
 import { headers } from "next/headers";
 import type { ZodError } from "zod";
 
-import { auth } from "@/lib/auth"; // Better Auth instance
+import { auth } from "@/lib/auth-lib/auth"; // Better Auth instance
 
 export type ActionResult =
   | { ok: true }

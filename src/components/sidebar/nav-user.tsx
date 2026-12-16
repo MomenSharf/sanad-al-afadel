@@ -29,7 +29,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
-import { signOut, useSession } from "@/lib/auth-client";
+import { signOut, useSession } from "@/lib/auth-lib/auth-client";
 
 // عدّل الأدوار حسب نظامك
 const ROLE_LABELS: Record<string, string> = {

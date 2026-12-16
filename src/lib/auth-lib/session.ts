@@ -4,9 +4,10 @@ import "server-only";
 import { headers } from "next/headers";
 
 import { AppError } from "@/lib/actions/errors";
-import { auth } from "@/lib/auth";
-import { can, type Permissions } from "@/lib/auth/permissions";
+import { can, type Permissions } from "@/lib/auth-lib/permissions";
 import prisma from "@/lib/prisma";
+
+import { auth } from "./auth";
 
 export type SessionUser = (typeof auth.$Infer.Session)["user"];
 
@@ -20,8 +21,9 @@ export async function getSessionUser() {
 export async function requireUser(opts?: { allowPasswordChange?: boolean }) {
   const user = await getSessionUser();
   if (!user) throw new AppError("UNAUTHENTICATED", "Please sign in");
-  if (user.isActive) throw new AppError("FORBIDDEN", "Your account is disabled");
- 
+  if (user.banned)
+    throw new AppError("FORBIDDEN", "Your account is disabled");
+
   return user;
 }
 

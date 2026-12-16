@@ -1,17 +1,23 @@
 // lib/actions/create-action.ts
 import { z } from "zod";
+
+import type { Permissions } from "@/lib/auth-lib/permissions";
+import {
+  requirePermission,
+  requireUser,
+  type SessionUser,
+} from "@/lib/auth-lib/session";
 import prisma from "@/lib/prisma";
-import { requirePermission, requireUser, type SessionUser } from "@/lib/auth/session";
-import type { Permissions } from "@/lib/auth/permissions";
-import { flattenZodError, toFailure } from "./utils";
+
 import type { ActionResult } from "./types";
+import { flattenZodError, toFailure } from "./utils";
 
 type AuditEntry = { action: string; entityType: string; entityId?: string };
 
 type Options<S extends z.ZodType> = {
   schema: S;
-  permission?: Permissions;        // omit = any active signed-in user
-  allowPasswordChange?: boolean;   // only for the change-password action
+  permission?: Permissions; // omit = any active signed-in user
+  allowPasswordChange?: boolean; // only for the change-password action
 };
 
 export function createAction<S extends z.ZodType, T>(
@@ -32,16 +38,24 @@ export function createAction<S extends z.ZodType, T>(
       const parsed = schema.safeParse(raw);
       if (!parsed.success) {
         return {
-          ok: false, code: "VALIDATION", message: "البيانات المدخلة غير صحيحة",
+          ok: false,
+          code: "VALIDATION",
+          message: "البيانات المدخلة غير صحيحة",
           fieldErrors: flattenZodError(parsed.error),
         };
       }
 
-      const data = await handler({ input: parsed.data, user, audit: (e) => entries.push(e) });
+      const data = await handler({
+        input: parsed.data,
+        user,
+        audit: (e) => entries.push(e),
+      });
 
       if (entries.length) {
         await prisma.auditLog
-          .createMany({ data: entries.map((e) => ({ ...e, actorId: user.id })) })
+          .createMany({
+            data: entries.map((e) => ({ ...e, actorId: user.id })),
+          })
           .catch((err) => console.error("[audit]", err));
       }
       return { ok: true, data };

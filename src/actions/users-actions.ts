@@ -8,7 +8,7 @@ import { z } from "zod";
 import { createAction } from "@/lib/actions/create-action";
 import { AppError } from "@/lib/actions/errors";
 import type { FieldErrors } from "@/lib/actions/types";
-import { auth } from "@/lib/auth";
+import { auth } from "@/lib/auth-lib/auth";
 import prisma from "@/lib/prisma";
 import { changePasswordSchema, createUserSchema } from "@/lib/validations/user";
 
@@ -53,7 +53,6 @@ export const createUserAction = createAction(
           phone: input.phone,
           jobTitle: input.jobTitle,
           teamId: input.teamId,
-          isActive: input.isActive, 
         },
       },
       headers: await headers(),
@@ -123,7 +122,6 @@ export const changePasswordAction = createAction(
     } catch {
       throw new AppError("VALIDATION", "يرجى تصحيح الحقول المحددة", {
         currentPassword: "كلمة المرور الحالية غير صحيحة",
-        
       });
     }
 

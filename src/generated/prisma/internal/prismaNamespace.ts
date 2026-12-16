@@ -1217,12 +1217,14 @@ export const UserScalarFieldEnum = {
   employeeCode: 'employeeCode',
   phone: 'phone',
   jobTitle: 'jobTitle',
-  isActive: 'isActive',
   passwordChangedAt: 'passwordChangedAt',
   failedLoginAttempts: 'failedLoginAttempts',
   lockedUntil: 'lockedUntil',
   lastLoginAt: 'lastLoginAt',
-  teamId: 'teamId'
+  teamId: 'teamId',
+  banned: 'banned',
+  banReason: 'banReason',
+  banExpires: 'banExpires'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]

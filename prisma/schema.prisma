@@ -58,8 +58,6 @@ model User {
   phone        String?
   jobTitle     String?
 
-  isActive Boolean @default(true)
-
   // Password / login security
   passwordChangedAt   DateTime? @db.Timestamptz(3)
   failedLoginAttempts Int       @default(0)
@@ -84,7 +82,7 @@ model User {
   @@unique([email])
   @@unique([employeeCode])
   @@index([teamId])
-  @@index([role, isActive])
+  @@index([role, banned])
   @@map("user")
 }
 

@@ -6,9 +6,9 @@ import { ArrowLeft, UserPlus } from "lucide-react";
 import { NewUserCard } from "@/components/admin/new-user-card";
 import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
-import { auth } from "@/lib/auth"; // Better Auth instance
+import { auth } from "@/lib/auth-lib/auth"; // Better Auth instance
 
-import { getSessionUser } from "@/lib/auth/session";
+import { getSessionUser } from "@/lib/auth-lib/session";
 import prisma from "@/lib/prisma";
 
 export const metadata = { title: "New user | Sanad Al-Afadel" };

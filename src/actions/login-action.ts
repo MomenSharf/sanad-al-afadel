@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { APIError } from "better-auth/api";
 
 import type { FieldErrors } from "@/lib/actions/types";
-import { auth } from "@/lib/auth";
+import { auth } from "@/lib/auth-lib/auth";
 import {
   loginSchema,
   type LoginInput,
