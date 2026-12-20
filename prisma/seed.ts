@@ -19,7 +19,7 @@
 
 import { randomUUID } from "node:crypto"
 import { readFileSync } from "node:fs"
-import { join } from "node:path"
+import { dirname, join } from "node:path"
 
 import { PrismaPg } from "@prisma/adapter-pg"
 import { hashPassword } from "better-auth/crypto"
@@ -27,6 +27,7 @@ import { z } from "zod"
 
 import { PrismaClient } from "../src/generated/prisma/client"
 import { Role } from "../src/generated/prisma/enums"
+import { fileURLToPath } from "node:url"
 
 // ─────────────────────────────────────────────────────────────
 // Settings
@@ -37,9 +38,9 @@ import { Role } from "../src/generated/prisma/enums"
  * so each person must change theirs on first login. The sheet had mustChangePassword = false for
  * everyone; we override that for new accounts only (see the README note).
  */
-const FORCE_PASSWORD_CHANGE_FOR_NEW_ACCOUNTS = true
+const __dirname = dirname(fileURLToPath(import.meta.url));
 
-const DATA_FILE = join(import.meta.dir, "data", "seed-data.json")
+const DATA_FILE = join(__dirname, "data", "seed-data.json");
 
 // ─────────────────────────────────────────────────────────────
 // Validation
