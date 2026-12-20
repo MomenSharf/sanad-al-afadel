@@ -1,36 +1,23 @@
-import type { Prisma } from "@/generated/prisma/client";
+import { Prisma } from "@/generated/prisma/client";
 import { Role } from "@/generated/prisma/enums";
 
-export type Actor = { id: string; role: Role };
+export type Actor = { id: string; role?: string | null };
 
-// ADMIN / MANAGER -> everyone | SUPERVISOR -> self + members of their teams | COLLECTOR -> self
-export function userScope(actor: Actor): Prisma.UserWhereInput {
-  switch (actor.role) {
-    case Role.ADMIN:
-    case Role.MANAGER:
-      return {};
-    case Role.SUPERVISOR:
-      return { OR: [{ id: actor.id }, { team: { supervisorId: actor.id } }] };
-    case Role.COLLECTOR:
-      return { id: actor.id };
-  }
+export const isAll = (a: Actor) => a.role === Role.ADMIN || a.role === Role.MANAGER;
+
+export function userScope(a: Actor): Prisma.UserWhereInput {
+  if (isAll(a)) return {};
+  if (a.role === Role.SUPERVISOR)
+    return { OR: [{ id: a.id }, { team: { supervisorId: a.id } }] };
+  return { id: a.id }; // collector: only themselves
 }
 
-// ADMIN / MANAGER -> all | SUPERVISOR -> teams they supervise | COLLECTOR -> their own team
-export function teamScope(actor: Actor): Prisma.TeamWhereInput {
-  switch (actor.role) {
-    case Role.ADMIN:
-    case Role.MANAGER:
-      return {};
-    case Role.SUPERVISOR:
-      return { supervisorId: actor.id };
-    case Role.COLLECTOR:
-      return { members: { some: { id: actor.id } } };
-  }
+export function teamScope(a: Actor): Prisma.TeamWhereInput {
+  if (isAll(a)) return {};
+  if (a.role === Role.SUPERVISOR) return { supervisorId: a.id };
+  return { members: { some: { id: a.id } } }; // collector: own team
 }
 
-// A project is visible when at least one visible team works on it
-export function projectScope(actor: Actor): Prisma.ProjectWhereInput {
-  const scope = teamScope(actor);
-  return Object.keys(scope).length ? { teams: { some: { team: scope } } } : {};
+export function projectScope(a: Actor): Prisma.ProjectWhereInput {
+  return isAll(a) ? {} : { teams: { some: { team: teamScope(a) } } };
 }

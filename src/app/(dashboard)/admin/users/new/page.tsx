@@ -1,25 +1,20 @@
-import { headers } from "next/headers";
-import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, UserPlus } from "lucide-react";
+// app/admin/users/new/page.tsx
+import { notFound } from "next/navigation";
+import { UserPlus } from "lucide-react";
 
-import { NewUserCard } from "@/components/admin/new-user-card";
+import { UserForm } from "@/components/admin/user-form";
+import { FormCard } from "@/components/admin/form-card";
 import { PageHeader } from "@/components/shared/page-header";
-import { Button } from "@/components/ui/button";
-import { auth } from "@/lib/auth-lib/auth"; // Better Auth instance
-
 import { getSessionUser } from "@/lib/auth-lib/session";
 import prisma from "@/lib/prisma";
 
 export const metadata = { title: "New user | Sanad Al-Afadel" };
 
 export default async function NewUserPage() {
-  // Admin-only page (also enforce the role inside the server action)
   const user = await getSessionUser();
 
   if (!user || user.role !== "ADMIN") notFound();
 
-  // Only active teams can be assigned to a new user
   const teams = await prisma.team.findMany({
     where: { isActive: true },
     select: { id: true, name: true },
@@ -36,7 +31,12 @@ export default async function NewUserPage() {
         backLabel="العودة إلى المستخدمين"
       />
 
-      <NewUserCard teams={teams} />
+      <FormCard
+        title="بيانات المستخدم"
+        description="أدخل البيانات الأساسية للمستخدم وحدد صلاحيته وفريقه."
+      >
+        <UserForm teams={teams} onSuccess={} />
+      </FormCard>
     </div>
   );
 }

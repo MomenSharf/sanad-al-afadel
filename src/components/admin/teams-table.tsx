@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
-import { Copy, Eye, Pencil, UserCog, Users } from "lucide-react"
+import { Copy, Eye, Pencil, Plus, UserCog, Users } from "lucide-react"
 
 import {
   DataTable,
@@ -10,6 +10,8 @@ import {
   type FilterConfig,
   type RowAction,
 } from "@/components/data-table"
+import { Button } from "../ui/button"
+import Link from "next/link"
 
 type TeamItem = {
   id: string
@@ -105,13 +107,13 @@ export function TeamsTable({ teams }: { teams: TeamItem[] }) {
       id: "edit",
       label: "تعديل",
       icon: Pencil,
-      onClick: (r) => router.push(`/teams/${r.id}/edit`),
+      onClick: (r) => router.push(`/admin/teams/${r.id}/edit`),
     },
     {
       id: "members",
       label: "أعضاء الفريق",
       icon: Users,
-      onClick: (r) => router.push(`/users?teamId=${r.id}`),
+      onClick: (r) => router.push(`/admin/users?teamId=${r.id}`),
     },
     {
       id: "supervisor",
@@ -138,6 +140,14 @@ export function TeamsTable({ teams }: { teams: TeamItem[] }) {
       exportFileName="الفرق"
       searchPlaceholder="ابحث باسم الفريق أو المشرف..."
       onRowClick={(r) => router.push(`/teams/${r.id}`)}
+      toolbarActions={
+  <Button size="sm" className="h-8" asChild>
+    <Link href="/teams/new-team">
+      <Plus className="size-4" />
+      فريق جديد
+    </Link>
+  </Button>
+}
     />
   )
 }

@@ -4,7 +4,7 @@ import "server-only";
 import { headers } from "next/headers";
 
 import { AppError } from "@/lib/actions/errors";
-import { can, type Permissions } from "@/lib/auth-lib/permissions";
+import { can, type Permissions} from "@/lib/auth-lib/permissions";
 import prisma from "@/lib/prisma";
 
 import { auth } from "./auth";
@@ -38,15 +38,3 @@ export async function requirePermission(
   return user;
 }
 
-/** Data-level rule: supervisors only touch their own teams. Call after requirePermission. */
-export async function assertTeamScope(user: SessionUser, teamId: string) {
-  if (user.role === "ADMIN") return;
-  if (user.role === "SUPERVISOR") {
-    const own = await prisma.team.findFirst({
-      where: { id: teamId, supervisorId: user.id },
-      select: { id: true },
-    });
-    if (own) return;
-  }
-  throw new AppError("FORBIDDEN", "This team is outside your scope");
-}

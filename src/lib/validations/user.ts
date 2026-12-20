@@ -52,28 +52,12 @@ export const createUserSchema = z.object({
   isActive: z.boolean(),
 });
 
-export const changePasswordSchema = z
-  .object({
-    currentPassword: z.string().min(1, "كلمة المرور الحالية مطلوبة"),
-    newPassword: z
-      .string()
-      .min(8, "كلمة المرور يجب ألا تقل عن 8 أحرف")
-      .max(128, "كلمة المرور طويلة جدًا"),
-    confirmPassword: z.string().min(1, "تأكيد كلمة المرور مطلوب"),
-  })
-  .refine((v) => v.newPassword === v.confirmPassword, {
-    path: ["confirmPassword"],
-    message: "كلمتا المرور غير متطابقتين",
-  })
-  .refine((v) => v.currentPassword !== v.newPassword, {
-    path: ["newPassword"],
-    message: "كلمة المرور الجديدة يجب أن تختلف عن الحالية",
-  });
-
-export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
-
 /** Edit: password is changed through a separate reset flow. */
-export const updateUserSchema = createUserSchema.omit({ password: true });
+export const updateUserSchema = createUserSchema
+  .omit({ password: true })
+  .extend({
+    id: z.string().min(1, "معرف المستخدم مطلوب"),
+  });
 
 /** Form input types. */
 export type CreateUserInput = z.input<typeof createUserSchema>;

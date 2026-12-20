@@ -1,30 +1,33 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { useRouter } from "next/navigation"
-import { Copy, Eye, FolderKanban, Pencil } from "lucide-react"
+import * as React from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Copy, Eye, FolderKanban, Pencil, Plus } from "lucide-react";
 
 import {
   DataTable,
   type DataTableColumn,
   type RowAction,
-} from "@/components/data-table"
+} from "@/components/data-table";
+
+import { Button } from "../ui/button";
 
 type ProjectItem = {
-  id: string
-  name: string
-  teams: { team: { id: string; name: string } }[]
-}
+  id: string;
+  name: string;
+  teams: { team: { id: string; name: string } }[];
+};
 
 // Flattened so sorting / search / export work on plain keys.
 type ProjectRow = {
-  id: string
-  name: string
-  teamNames: string[]
-  teamsCount: number
-}
+  id: string;
+  name: string;
+  teamNames: string[];
+  teamsCount: number;
+};
 
-const nf = new Intl.NumberFormat("ar-EG")
+const nf = new Intl.NumberFormat("ar-EG");
 
 const columns: DataTableColumn<ProjectRow>[] = [
   {
@@ -60,10 +63,10 @@ const columns: DataTableColumn<ProjectRow>[] = [
         <span className="font-medium">{nf.format(r.teamsCount)}</span>
       ),
   },
-]
+];
 
 export function ProjectsTable({ projects }: { projects: ProjectItem[] }) {
-  const router = useRouter()
+  const router = useRouter();
 
   const data = React.useMemo<ProjectRow[]>(
     () =>
@@ -74,7 +77,7 @@ export function ProjectsTable({ projects }: { projects: ProjectItem[] }) {
         teamsCount: p.teams.length,
       })),
     [projects],
-  )
+  );
 
   const rowActions = (): RowAction<ProjectRow>[] => [
     {
@@ -87,7 +90,7 @@ export function ProjectsTable({ projects }: { projects: ProjectItem[] }) {
       id: "edit",
       label: "تعديل",
       icon: Pencil,
-      onClick: (r) => router.push(`/projects/${r.id}/edit`),
+      onClick: (r) => router.push(`/admin/projects/${r.id}/edit`),
     },
     {
       id: "copy",
@@ -96,7 +99,7 @@ export function ProjectsTable({ projects }: { projects: ProjectItem[] }) {
       separatorBefore: true,
       onClick: (r) => navigator.clipboard.writeText(r.name),
     },
-  ]
+  ];
 
   return (
     <DataTable
@@ -107,6 +110,14 @@ export function ProjectsTable({ projects }: { projects: ProjectItem[] }) {
       exportFileName="المشاريع"
       searchPlaceholder="ابحث باسم المشروع..."
       onRowClick={(r) => router.push(`/projects/${r.id}`)}
+      toolbarActions={
+        <Button size="sm" className="h-8" asChild>
+          <Link href="/projects/new-project">
+            <Plus className="size-4" />
+            مشروع جديد
+          </Link>
+        </Button>
+      }
     />
-  )
+  );
 }

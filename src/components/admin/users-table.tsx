@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
-import { CheckCircle2, Copy, Eye, Mail, Pencil, Phone, ShieldOff } from "lucide-react"
+import { CheckCircle2, Copy, Eye, Mail, Pencil, Phone, Plus, ShieldOff, UserPlus } from "lucide-react"
 
 import type { getUsers } from "@/actions/get-actions"
 import {
@@ -11,6 +11,8 @@ import {
   type FilterConfig,
   type RowAction,
 } from "@/components/data-table"
+import { Button } from "../ui/button"
+import Link from "next/link"
 
 type UserItem = Awaited<ReturnType<typeof getUsers>>["items"][number]
 
@@ -178,7 +180,15 @@ export function UsersTable({ users }: { users: UserItem[] }) {
       enableExport
       exportFileName="المستخدمون"
       searchPlaceholder="ابحث بالاسم أو البريد أو كود الموظف..."
-      onRowClick={(r) => router.push(`/users/${r.id}`)}
+      onRowClick={(r) => router.push(`/admin/users/${r.id}`)}
+toolbarActions={
+  <Button size="sm" className="h-8" asChild>
+    <Link href="/users/new-user">
+      <Plus className="size-4" />
+      مستخدم جديد
+    </Link>
+  </Button>
+}
     />
   )
 }

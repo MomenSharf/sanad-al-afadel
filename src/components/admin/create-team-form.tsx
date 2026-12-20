@@ -37,6 +37,7 @@ export function CreateTeamForm({ supervisors, onSuccess }: Props) {
       name: "",
       description: "",
       supervisorId: "",
+      isActive: true
     },
   });
 

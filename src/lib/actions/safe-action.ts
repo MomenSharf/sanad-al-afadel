@@ -20,7 +20,7 @@ type Options<S extends z.ZodType> = {
   allowPasswordChange?: boolean; // only for the change-password action
 };
 
-export function createAction<S extends z.ZodType, T>(
+export function safeAction<S extends z.ZodType, T>(
   { schema, permission, allowPasswordChange }: Options<S>,
   handler: (ctx: {
     input: z.output<S>;

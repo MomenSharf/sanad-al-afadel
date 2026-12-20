@@ -40,7 +40,8 @@ type Props = {
   onSuccess?: () => void;
 };
 
-export function CreateUserForm({ teams, onSuccess }: Props) {
+//  import updateUserSchema
+export function CreateUserForm({ teams, onSuccess,  }: Props) {
   const form = useForm<CreateUserInput, unknown, CreateUserData>({
     resolver: zodResolver(createUserSchema),
     mode: "onTouched",

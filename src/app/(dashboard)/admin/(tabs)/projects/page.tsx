@@ -1,15 +1,14 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { FolderKanban, Plus } from "lucide-react";
-
-// TODO: adjust the action name / path to your real projects getter.
 import { getProjects } from "@/actions/get-actions";
 import { EmptyState } from "@/components/shared/empty-state";
-import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
+import { DataTableSkeleton } from "@/components/data-table/data-table-skeleton";
 
 import { ProjectsTable } from "@/components/admin/projects-table";
 
-export default async function ProjectsPage() {
+async function ProjectsContent() {
   const projects = await getProjects();
 
   if (projects.length === 0) {
@@ -30,11 +29,23 @@ export default async function ProjectsPage() {
     );
   }
 
+  return <ProjectsTable projects={projects} />;
+}
+
+export default function ProjectsPage() {
   return (
     <div className="py-4">
-   
 
-      <ProjectsTable projects={projects} />
+      <Suspense
+        fallback={
+          <DataTableSkeleton
+            columnCount={5}
+            cellWidths={["w-32", "w-24", "w-20", "w-24", "w-16"]}
+          />
+        }
+      >
+        <ProjectsContent />
+      </Suspense>
     </div>
   );
 }

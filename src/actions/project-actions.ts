@@ -2,15 +2,16 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+
+import { AppError } from "@/lib/actions/errors";
+import {  safeAction } from "@/lib/actions/safe-action";
+import type { FieldErrors } from "@/lib/actions/types";
 import prisma from "@/lib/prisma";
 import {
   createProjectSchema,
-  updateProjectSchema,
   setProjectActiveSchema,
+  updateProjectSchema,
 } from "@/lib/validations/project";
-import { createAction } from "@/lib/actions/create-action";
-import { AppError } from "@/lib/actions/errors";
-import type { FieldErrors } from "@/lib/actions/types";
 
 /** Every team id must exist; newly added ones must also be active. */
 async function assertTeamsUsable(
@@ -38,11 +39,14 @@ async function assertTeamsUsable(
   }
 }
 
-export const createProjectAction = createAction(
+export const createProjectAction = safeAction(
   { schema: createProjectSchema, permission: { project: ["create"] } },
   async ({ input, audit }) => {
     const [nameTaken] = await Promise.all([
-      prisma.project.findUnique({ where: { name: input.name }, select: { id: true } }),
+      prisma.project.findUnique({
+        where: { name: input.name },
+        select: { id: true },
+      }),
     ]);
 
     const fieldErrors: FieldErrors = {};
@@ -61,17 +65,24 @@ export const createProjectAction = createAction(
       select: { id: true },
     });
 
-    audit({ action: "project.create", entityType: "Project", entityId: created.id });
+    audit({
+      action: "project.create",
+      entityType: "Project",
+      entityId: created.id,
+    });
     revalidatePath("/admin/projects");
     return { id: created.id };
   },
 );
 
-export const updateProjectAction = createAction(
+export const updateProjectAction = safeAction(
   { schema: updateProjectSchema, permission: { project: ["update"] } },
   async ({ input, audit }) => {
     const [project, nameTaken, linked] = await Promise.all([
-      prisma.project.findUnique({ where: { id: input.projectId }, select: { id: true } }),
+      prisma.project.findUnique({
+        where: { id: input.projectId },
+        select: { id: true },
+      }),
       prisma.project.findFirst({
         where: { name: input.name, id: { not: input.projectId } },
         select: { id: true },
@@ -109,14 +120,18 @@ export const updateProjectAction = createAction(
       }),
     ]);
 
-    audit({ action: "project.update", entityType: "Project", entityId: input.projectId });
+    audit({
+      action: "project.update",
+      entityType: "Project",
+      entityId: input.projectId,
+    });
     revalidatePath("/admin/projects");
     return { id: input.projectId };
   },
 );
 
 /** Projects are deactivated, never deleted. */
-export const setProjectActiveAction = createAction(
+export const setProjectActiveAction = safeAction(
   { schema: setProjectActiveSchema, permission: { project: ["update"] } },
   async ({ input, audit }) => {
     const project = await prisma.project.findUnique({
@@ -124,7 +139,8 @@ export const setProjectActiveAction = createAction(
       select: { id: true, isActive: true },
     });
     if (!project) throw new AppError("NOT_FOUND", "المشروع غير موجود");
-    if (project.isActive === input.active) return { projectId: input.projectId };
+    if (project.isActive === input.active)
+      return { projectId: input.projectId };
 
     await prisma.project.update({
       where: { id: input.projectId },

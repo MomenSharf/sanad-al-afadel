@@ -3,9 +3,11 @@
 
 import { revalidatePath } from "next/cache";
 
-import { createAction } from "@/lib/actions/create-action";
 import { AppError } from "@/lib/actions/errors";
+import { safeAction } from "@/lib/actions/safe-action";
 import type { FieldErrors } from "@/lib/actions/types";
+import { requireUser } from "@/lib/auth-lib/session";
+import { teamScope } from "@/lib/data-scope";
 import prisma from "@/lib/prisma";
 import {
   createTeamSchema,
@@ -26,7 +28,22 @@ async function assertSupervisorUsable(
   else if (supervisor.banned) fieldErrors.supervisorId = "حساب المشرف معطّل";
 }
 
-export const createTeamAction = createAction(
+export async function getTeams() {
+  const actor = await requireUser();
+
+  return prisma.team.findMany({
+    where: { AND: [teamScope(actor), { isActive: true }] },
+    select: {
+      id: true,
+      name: true,
+      supervisor: { select: { id: true, name: true } },
+      _count: { select: { members: true } },
+    },
+    orderBy: { name: "asc" },
+  });
+}
+
+export const createTeamAction = safeAction(
   { schema: createTeamSchema, permission: { team: ["create"] } },
   async ({ input, audit }) => {
     const nameTaken = await prisma.team.findUnique({
@@ -57,7 +74,7 @@ export const createTeamAction = createAction(
   },
 );
 
-export const updateTeamAction = createAction(
+export const updateTeamAction = safeAction(
   { schema: updateTeamSchema, permission: { team: ["update"] } },
   async ({ input, audit }) => {
     const [team, nameTaken] = await Promise.all([
@@ -102,7 +119,7 @@ export const updateTeamAction = createAction(
 );
 
 /** Teams are deactivated, never deleted (members and projects reference them). */
-export const setTeamActiveAction = createAction(
+export const setTeamActiveAction = safeAction(
   { schema: setTeamActiveSchema, permission: { team: ["update"] } },
   async ({ input, audit }) => {
     const team = await prisma.team.findUnique({

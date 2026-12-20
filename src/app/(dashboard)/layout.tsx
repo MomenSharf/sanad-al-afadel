@@ -48,6 +48,13 @@ export default async function DashboardLayout({
         <main className="flex min-h-0 flex-1 flex-col gap-4 p-4">
           {children}
         </main>
+
+        <footer className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t px-4 py-3 text-xs text-muted-foreground">
+          <p>© 2026 الأفاضل · سند الأفاضل</p>
+          <p className="rounded-full border px-2.5 py-0.5 uppercase tracking-wide">
+            Internal use only
+          </p>
+        </footer>
       </SidebarInset>
     </SidebarProvider>
   );

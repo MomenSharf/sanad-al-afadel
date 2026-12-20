@@ -18,8 +18,6 @@ type LoginFailure = {
   fieldErrors?: FieldErrors;
 };
 
-const HOME_PATH = "/";
-
 /** Only allow same-site relative paths (blocks open redirects). */
 function safeRedirect(path?: string) {
   if (
@@ -29,7 +27,7 @@ function safeRedirect(path?: string) {
     path.startsWith("/\\") ||
     path.startsWith("/login")
   ) {
-    return HOME_PATH;
+    return "/";
   }
   return path;
 }
