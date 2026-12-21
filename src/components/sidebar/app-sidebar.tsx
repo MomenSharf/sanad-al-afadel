@@ -25,15 +25,14 @@ import {
   SidebarHeader,
   SidebarRail,
 } from "@/components/ui/sidebar";
+import { Role } from "@/generated/prisma/enums";
 
 import SidebarLogo from "./sidebar-logo";
 
 // ─── Types ─────────────────────────────────────────────
 
-export type AppRole = "admin" | "manager" | "supervisor" | "collector";
-
 type RoleBasedItem = {
-  roles: AppRole[];
+  roles: Role[];
 };
 
 type SidebarItem = {
@@ -44,21 +43,13 @@ type SidebarItem = {
 
 // ─── Permissions ───────────────────────────────────────
 
-const ALL_ROLES: AppRole[] = ["admin", "manager", "supervisor", "collector"];
+const ALL_ROLES: Role[] = ["ADMIN", "MANAGER", "SUPERVISOR", "COLLECTOR"];
 
-const MANAGEMENT_ROLES: AppRole[] = ["admin", "supervisor"];
+const MANAGEMENT_ROLES: Role[] = ["ADMIN", "SUPERVISOR", "MANAGER"];
 
-const ADMIN_ONLY: AppRole[] = ["admin"];
-
-const DATA_MANAGEMENT_ROLES: AppRole[] = ["admin", "supervisor", "manager"];
+const ADMIN_ONLY: Role[] = ["ADMIN"];
 
 // ─── Sidebar Data ──────────────────────────────────────
-
-const user = {
-  name: "أحمد",
-  email: "m@example.com",
-  avatar: "/avatars/shadcn.jpg",
-};
 
 const navMain = [
   {
@@ -97,23 +88,28 @@ const navMain = [
 
 export function filterByRole<T extends RoleBasedItem>(
   items: T[],
-  role: AppRole,
+  role: Role,
 ): T[] {
-  return items.filter((item) => item.roles.includes(role));
+  return items.filter((item) => {
+    console.log(item.roles);
+
+    item.roles.includes(role);
+  });
 }
 
-export function getSidebarNavigation(role: AppRole) {
+export function getSidebarNavigation(role: Role) {
   return navMain.filter((section) => section.roles.includes(role));
 }
 
 // ─── Sidebar Component ─────────────────────────────────
 
 type AppSidebarProps = React.ComponentProps<typeof Sidebar> & {
-  role: AppRole;
+  role: Role;
 };
 
 export function AppSidebar({ role, ...props }: AppSidebarProps) {
   const navigation = getSidebarNavigation(role);
+  console.log(navigation);
 
   return (
     <Sidebar side="right" collapsible="icon" {...props}>

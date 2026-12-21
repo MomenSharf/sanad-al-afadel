@@ -17,10 +17,16 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
+import { Role } from "@/generated/prisma/enums";
 import { getSessionUser } from "@/lib/auth-lib/session";
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
+}
+export function toRole(value: unknown): Role {
+  return Object.values(Role).includes(value as Role)
+    ? (value as Role)
+    : Role.COLLECTOR;
 }
 
 export default async function DashboardLayout({
@@ -32,7 +38,7 @@ export default async function DashboardLayout({
 
   return (
     <SidebarProvider>
-      <AppSidebar role="admin" />
+      <AppSidebar role={role} />
 
       <SidebarInset className="min-w-0">
         <header className="flex h-14 shrink-0 items-center gap-2 border-b px-4">

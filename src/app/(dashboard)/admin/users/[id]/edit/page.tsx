@@ -35,7 +35,11 @@ export default async function EditUserPage({ params }: Props) {
     getTeams(),
   ]);
 
+
   if (!user) notFound();
+
+  console.log(user);
+  
 
   const { banned, ...resUser } = user;
 
