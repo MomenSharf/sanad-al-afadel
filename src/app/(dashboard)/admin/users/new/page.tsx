@@ -35,7 +35,7 @@ export default async function NewUserPage() {
         title="بيانات المستخدم"
         description="أدخل البيانات الأساسية للمستخدم وحدد صلاحيته وفريقه."
       >
-        <UserForm teams={teams} onSuccess={} />
+        <UserForm teams={teams} onSuccess={() => {}} />
       </FormCard>
     </div>
   );
