@@ -26,7 +26,7 @@ export function LoginForm({ redirectTo }: Props) {
   const form = useForm<LoginInput, unknown, LoginData>({
     resolver: zodResolver(loginSchema),
     mode: "onTouched",
-    defaultValues: { email: "", password: "" },
+    defaultValues: { email: "10000@qemma.com.sa", password: "admin@10000@Afadel2026" },
   });
 
   const { control } = form;
