@@ -49,28 +49,23 @@ export function CreatePortfolioForm() {
   const form = useForm<CreatePortfolioInput, unknown, CreatePortfolioData>({
     resolver: zodResolver(createPortfolioSchema),
     defaultValues: { name: "", description: "", searchable: [] },
+    mode: 'onSubmit'
   });
 
   const { control } = form;
   const { isSubmitting } = form.formState;
 
   async function onFileChange(file?: File) {
-    setColumns([]);
-    form.setValue("searchable", []);
-    if (!file) return;
+  setColumns([]);
+  form.setValue("searchable", []); // keep this: clears the old file's choices
+  if (!file) return;
 
-    try {
-      const headers = await readHeaders(file);
-      setColumns(headers);
-      form.setValue(
-        "searchable",
-        headers.map((c) => c.key),
-      );
-    } catch {
-      toast.error("تعذر قراءة الملف");
-    }
+  try {
+    setColumns(await readHeaders(file));
+  } catch {
+    toast.error("تعذر قراءة الملف");
   }
-
+}
   async function onSubmit(values: CreatePortfolioData) {
     const formData = new FormData();
     formData.set("name", values.name);

@@ -21,19 +21,20 @@ export const createPortfolioFormDataSchema = z
   .instanceof(FormData)
   .transform(
     (fd) =>
-      Object.fromEntries(fd) as unknown as z.input<
-        typeof createPortfolioSchema
-      >,
+      ({
+        ...Object.fromEntries(fd),
+        searchable: fd.getAll("searchable"), // always an array
+      }) as unknown as z.input<typeof createPortfolioSchema>,
   )
   .pipe(createPortfolioSchema);
+
 export const updatePortfolioSchema = createPortfolioSchema
-  .pick({ name: true, description: true, searchable: true })
+  .pick({ name: true, description: true })
   .extend({ id: z.string().min(1) });
 
 export const deletePortfolioSchema = z.object({ id: z.string().min(1) });
 
-export type UpdatePortfolioInput = z.input<typeof updatePortfolioSchema>;
-export type UpdatePortfolioData = z.output<typeof updatePortfolioSchema>;
-
 export type CreatePortfolioInput = z.input<typeof createPortfolioSchema>;
 export type CreatePortfolioData = z.output<typeof createPortfolioSchema>;
+export type UpdatePortfolioInput = z.input<typeof updatePortfolioSchema>;
+export type UpdatePortfolioData = z.output<typeof updatePortfolioSchema>;

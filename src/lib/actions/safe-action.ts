@@ -37,6 +37,8 @@ export function safeAction<S extends z.ZodType, T>(
 
       const parsed = schema.safeParse(raw);
       if (!parsed.success) {
+        console.log(parsed.error);
+        
         return {
           ok: false,
           code: "VALIDATION",
