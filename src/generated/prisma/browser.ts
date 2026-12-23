@@ -63,6 +63,16 @@ export type ProjectTeam = Prisma.ProjectTeamModel
  */
 export type AuditLog = Prisma.AuditLogModel
 /**
+ * Model Portfolio
+ * 
+ */
+export type Portfolio = Prisma.PortfolioModel
+/**
+ * Model PortfolioRecord
+ * 
+ */
+export type PortfolioRecord = Prisma.PortfolioRecordModel
+/**
  * Model ImportJob
  * 
  */

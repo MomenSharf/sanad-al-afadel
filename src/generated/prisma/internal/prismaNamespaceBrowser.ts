@@ -60,6 +60,8 @@ export const ModelName = {
   Project: 'Project',
   ProjectTeam: 'ProjectTeam',
   AuditLog: 'AuditLog',
+  Portfolio: 'Portfolio',
+  PortfolioRecord: 'PortfolioRecord',
   ImportJob: 'ImportJob'
 } as const
 
@@ -206,6 +208,32 @@ export const AuditLogScalarFieldEnum = {
 export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
 
 
+export const PortfolioScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  fileName: 'fileName',
+  columns: 'columns',
+  rowsCount: 'rowsCount',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PortfolioScalarFieldEnum = (typeof PortfolioScalarFieldEnum)[keyof typeof PortfolioScalarFieldEnum]
+
+
+export const PortfolioRecordScalarFieldEnum = {
+  id: 'id',
+  portfolioId: 'portfolioId',
+  rowNumber: 'rowNumber',
+  data: 'data',
+  searchText: 'searchText'
+} as const
+
+export type PortfolioRecordScalarFieldEnum = (typeof PortfolioRecordScalarFieldEnum)[keyof typeof PortfolioRecordScalarFieldEnum]
+
+
 export const ImportJobScalarFieldEnum = {
   id: 'id',
   target: 'target',
@@ -233,6 +261,13 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const NullableJsonNullValueInput = {

@@ -47,6 +47,8 @@ const SEGMENT_LABELS: Record<string, string> = {
   // Actions
   new: "جديد",
   edit: "تعديل",
+
+  portfolios: "محافظ العملاء"
 };
 
 // Segments that look like IDs (numbers, uuids, cuid) -> generic label

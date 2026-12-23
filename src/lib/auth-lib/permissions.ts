@@ -8,6 +8,7 @@ export const statement = {
   project: ["create", "read", "update", "deactivate", "assign-team"],
   import: ["create", "read"],
   audit: ["read"],
+  portfolio: ["create", "read", "delete", "update"],
 } as const;
 
 export const ac = createAccessControl(statement);
@@ -21,6 +22,7 @@ export const roles = {
     project: ["create", "read", "update", "deactivate", "assign-team"],
     import: ["create", "read"],
     audit: ["read"],
+    portfolio: ["create", "read", "delete"],
   }),
   MANAGER: ac.newRole({
     user: ["list", "get"],
@@ -28,16 +30,19 @@ export const roles = {
     project: ["read"],
     import: ["read"],
     audit: ["read"],
+    portfolio: ["read"],
   }),
   SUPERVISOR: ac.newRole({
     user: ["list", "get"],
     team: ["read", "update"], // own teams only: enforced by assertTeamScope below
     project: ["read"],
     import: ["create", "read"],
+    portfolio: ["read"],
   }),
   COLLECTOR: ac.newRole({
     team: ["read"],
     project: ["read"],
+    portfolio: ["read"],
   }),
 };
 

@@ -1,34 +1,17 @@
-import {
-  Wrench,
-  Calculator,
-  FileSpreadsheet,
-  FileSearch,
-  ArrowUpRight,
-} from "lucide-react";
+import { ArrowUpRight, BookUser, Wrench } from "lucide-react";
 import Link from "next/link";
 
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/shared/page-header";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 
 const tools = [
   {
-    title: "أدوات Excel",
-    description: "أدوات مساعدة لمعالجة جداول البيانات وتنظيمها.",
-    icon: FileSpreadsheet,
-    href: "/tools/excel",
-  },
-  {
-    title: "الحاسبات",
-    description: "إجراء العمليات الحسابية والنسب بسرعة ودقة.",
-    icon: Calculator,
-    href: "/tools/calculators",
-  },
-  {
-    title: "مقارنة الملفات",
-    description: "مقارنة البيانات بين الملفات واكتشاف الاختلافات.",
-    icon: FileSearch,
-    href: "/tools/compare",
+    title: "دليل العملاء",
+    description: "تصفّح محافظ العملاء وابحث في بياناتهم بسهولة وسرعة.",
+    badge: "للاطلاع فقط",
+    icon: BookUser,
+    href: "tools/portfolios",
   },
 ];
 
@@ -37,20 +20,24 @@ export default function ToolsPage() {
     <div className="space-y-6">
       <PageHeader
         title="الأدوات"
-        description="أدوات مساعدة لتسهيل المهام اليومية ومعالجة البيانات وإنجاز العمل بكفاءة."
+        description="أدوات مساعدة لتسهيل المهام اليومية وإنجاز العمل بكفاءة."
         icon={Wrench}
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {tools.map((tool) => (
-          <Link key={tool.title} href={tool.href} className="group">
-            <Card className="h-full transition-colors hover:bg-muted/40">
+          <Link
+            key={tool.href}
+            href={tool.href}
+            className="group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Card className="h-full transition-colors group-hover:bg-muted/40">
               <CardContent className="space-y-4 p-5">
                 <div className="flex items-center justify-between">
-                  <div className="flex size-11 items-center justify-center rounded-xl bg-muted">
-                    <tool.icon className="size-5 text-muted-foreground" />
+                  <div className="flex size-11 items-center justify-center rounded-xl bg-primary/10">
+                    <tool.icon className="size-5 text-primary" />
                   </div>
-                  <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+                  <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:-translate-y-1 group-hover:-translate-x-1 rtl:-scale-x-100" />
                 </div>
 
                 <div className="space-y-2">
@@ -60,7 +47,7 @@ export default function ToolsPage() {
                   </p>
                 </div>
 
-                <Badge variant="secondary">قريبًا</Badge>
+                <Badge variant="secondary">{tool.badge}</Badge>
               </CardContent>
             </Card>
           </Link>

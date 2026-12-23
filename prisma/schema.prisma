@@ -75,9 +75,10 @@ model User {
   auditLogs       AuditLog[]
   importJobs      ImportJob[]
 
-  banned     Boolean?  @default(false)
+  banned     Boolean?    @default(false)
   banReason  String?
   banExpires DateTime?
+  portfolios Portfolio[]
 
   @@unique([email])
   @@unique([employeeCode])
@@ -236,6 +237,43 @@ model AuditLog {
   @@index([action])
   @@index([createdAt])
   @@map("audit_log")
+}
+
+model Portfolio {
+  id          String  @id @default(cuid())
+  name        String  @unique
+  description String?
+  fileName    String
+
+  columns   Json
+  rowsCount Int  @default(0)
+
+  createdById String
+  createdBy   User   @relation(fields: [createdById], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  records PortfolioRecord[]
+
+  @@index([createdAt])
+  @@map("portfolio")
+}
+
+model PortfolioRecord {
+  id          String    @id @default(cuid())
+  portfolioId String
+  portfolio   Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+
+  rowNumber  Int
+  // one Excel row: { "col_1": "...", "col_2": 1500 }
+  data       Json
+  // all values joined into one string, for fast and simple search
+  searchText String
+
+  @@unique([portfolioId, rowNumber])
+  @@index([searchText(ops: raw("gin_trgm_ops"))], type: Gin)
+  @@map("portfolio_record")
 }
 
 // ─────────────────────────────────────────────────────────────
