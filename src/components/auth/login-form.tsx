@@ -1,9 +1,9 @@
 // src/components/login-form.tsx
 "use client";
 
+import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, Loader2, LogIn, Mail } from "lucide-react";
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { loginAction } from "@/actions/login-action";
@@ -26,7 +26,10 @@ export function LoginForm({ redirectTo }: Props) {
   const form = useForm<LoginInput, unknown, LoginData>({
     resolver: zodResolver(loginSchema),
     mode: "onTouched",
-    defaultValues: { email: "10000@qemma.com.sa", password: "admin@10000@Afadel2026" },
+    defaultValues: {
+      email: process.env.NEXT_PUBLIC_DEV_EMAIL ?? "",
+      password: process.env.NEXT_PUBLIC_DEV_PASSWORD ?? "",
+    },
   });
 
   const { control } = form;
