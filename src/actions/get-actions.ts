@@ -203,6 +203,7 @@ export async function getSuggestionsOverview() {
     prisma.suggestion.findMany({
       orderBy: { createdAt: "desc" },
       take: 20,
+    
       select: {
         id: true,
         title: true,
