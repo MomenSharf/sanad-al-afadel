@@ -23,12 +23,11 @@ import { getSessionUser } from "@/lib/auth-lib/session";
 interface DashboardLayoutProps {
   children: React.ReactNode;
 }
-export function toRole(value: unknown): Role {
-  return Object.values(Role).includes(value as Role)
-    ? (value as Role)
+export function toSafeRole(role: unknown): Role {
+  return Object.values(Role).includes(role as Role)
+    ? (role as Role)
     : Role.COLLECTOR;
 }
-
 export default async function DashboardLayout({
   children,
 }: DashboardLayoutProps) {
@@ -36,9 +35,11 @@ export default async function DashboardLayout({
 
   if (!user) redirect("/login");
 
+const role = toSafeRole(user.role);
+
   return (
     <SidebarProvider>
-      <AppSidebar role={"ADMIN"} />
+      <AppSidebar role={role} />
 
       <SidebarInset className="min-w-0">
         <header className="flex h-14 shrink-0 items-center gap-2 border-b px-4">
