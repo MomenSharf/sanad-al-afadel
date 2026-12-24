@@ -126,9 +126,44 @@ export async function getTeams() {
   });
 }
 
+/* ───────── Projects ───────── */
+
+export async function getProjects() {
+  const actor = await getActor();
+
+  return prisma.project.findMany({
+    where: { AND: [projectScope(actor), { isActive: true }] },
+    select: {
+      id: true,
+      name: true,
+      teams: { select: { team: { select: { id: true, name: true } } } },
+    },
+    orderBy: { name: "asc" },
+  });
+}
+
+/* ───────── Recent activity (آخر النشاطات) ───────── */
+
+export async function getRecentActivity() {
+  const actor = await getActor();
+
+  return prisma.auditLog.findMany({
+    where: isAll(actor) ? {} : { actor: userScope(actor) },
+    select: {
+      id: true,
+      action: true,
+      entityType: true,
+      createdAt: true,
+      actor: { select: { name: true } },
+    },
+    orderBy: { createdAt: "desc" },
+    take: 5,
+  });
+}
+
 /* ───────── Overview (نظرة عامة) ───────── */
 
-export async function getOverview() {
+export async function getAdminOverview() {
   const actor = await getActor();
 
   const userWhere = userScope(actor);
@@ -167,18 +202,3 @@ export async function getOverview() {
   };
 }
 
-/* ───────── Projects ───────── */
-
-export async function getProjects() {
-  const actor = await getActor();
-
-  return prisma.project.findMany({
-    where: { AND: [projectScope(actor), { isActive: true }] },
-    select: {
-      id: true,
-      name: true,
-      teams: { select: { team: { select: { id: true, name: true } } } },
-    },
-    orderBy: { name: "asc" },
-  });
-}

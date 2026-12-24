@@ -3,11 +3,15 @@ import {
   ArrowUpLeft,
   ArrowUpRight,
   Clock3,
+  FolderKanban,
   Lightbulb,
   MessageSquarePlus,
+  UserCheck,
   Users,
+  UsersRound,
   Wrench,
 } from "lucide-react";
+import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -19,33 +23,9 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { getAdminOverview, getRecentActivity } from "@/actions/get-actions";
 
-const stats = [
-  {
-    title: "إجمالي الموظفين",
-    value: "128",
-    description: "الموظفون المسجلون",
-    icon: Users,
-  },
-  {
-    title: "الأدوات المتاحة",
-    value: "12",
-    description: "أداة لخدمة العمليات",
-    icon: Wrench,
-  },
-  {
-    title: "الحلول المنشورة",
-    value: "24",
-    description: "حلول وإرشادات عملية",
-    icon: Lightbulb,
-  },
-  {
-    title: "الاقتراحات",
-    value: "08",
-    description: "اقتراحات قيد المراجعة",
-    icon: MessageSquarePlus,
-  },
-];
+// Change this path to where your get-actions.ts lives
 
 const quickActions = [
   {
@@ -68,28 +48,55 @@ const quickActions = [
   },
 ];
 
-const activities = [
-  {
-    title: "إضافة أداة جديدة",
-    description: "تمت إضافة أداة معالجة البيانات.",
-    time: "منذ 15 دقيقة",
-    type: "الأدوات",
-  },
-  {
-    title: "نشر حل تشغيلي جديد",
-    description: "تم نشر دليل معالجة المشكلات الشائعة.",
-    time: "منذ ساعة",
-    type: "الحلول",
-  },
-  {
-    title: "اقتراح جديد",
-    description: "تم استلام اقتراح لتحسين سير العمل.",
-    time: "منذ 3 ساعات",
-    type: "الاقتراحات",
-  },
-];
+function timeAgo(date: Date) {
+  const rtf = new Intl.RelativeTimeFormat("ar-EG", { numeric: "auto" });
+  const minutes = Math.round((date.getTime() - Date.now()) / 60_000);
+  if (Math.abs(minutes) < 60) return rtf.format(minutes, "minute");
 
-export default function DashboardPage() {
+  const hours = Math.round(minutes / 60);
+  if (Math.abs(hours) < 24) return rtf.format(hours, "hour");
+
+  return rtf.format(Math.round(hours / 24), "day");
+}
+
+export default async function DashboardPage() {
+  const [overview, activities] = await Promise.all([
+    getAdminOverview(),
+    getRecentActivity(),
+  ]);
+
+  const { users, teams, projects } = overview;
+  const activePercent = users.total
+    ? Math.round((users.active / users.total) * 100)
+    : 0;
+
+  const stats = [
+    {
+      title: "إجمالي الموظفين",
+      value: users.total,
+      description: "الموظفون المسجلون",
+      icon: Users,
+    },
+    {
+      title: "الحسابات النشطة",
+      value: users.active,
+      description: `${users.inactive} حساب موقوف`,
+      icon: UserCheck,
+    },
+    {
+      title: "الفرق",
+      value: teams,
+      description: "الفرق النشطة",
+      icon: UsersRound,
+    },
+    {
+      title: "المشاريع",
+      value: projects,
+      description: "المشاريع النشطة",
+      icon: FolderKanban,
+    },
+  ];
+
   return (
     <div className="space-y-6">
       {/* Welcome */}
@@ -105,10 +112,10 @@ export default function DashboardPage() {
         </div>
 
         <Button asChild>
-          <a href="/tools">
+          <Link href="/tools">
             استكشف الأدوات
             <ArrowUpLeft className="size-4" />
-          </a>
+          </Link>
         </Button>
       </section>
 
@@ -166,10 +173,10 @@ export default function DashboardPage() {
                   </p>
 
                   <Button asChild variant="link" className="h-auto p-0 pt-2">
-                    <a href={action.href}>
+                    <Link href={action.href}>
                       استكشف القسم
                       <ArrowUpRight className="size-4" />
-                    </a>
+                    </Link>
                   </Button>
                 </div>
               </CardContent>
@@ -195,22 +202,28 @@ export default function DashboardPage() {
 
           <CardContent>
             <div className="space-y-5">
-              {activities.map((activity,) => (
-                <div key={activity.title} className="flex items-start gap-3">
+              {activities.length === 0 && (
+                <p className="text-sm text-muted-foreground">
+                  لا توجد نشاطات بعد.
+                </p>
+              )}
+
+              {activities.map((log) => (
+                <div key={log.id} className="flex items-start gap-3">
                   <div className="mt-1 size-2 shrink-0 rounded-full bg-primary" />
 
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="text-sm font-medium">{activity.title}</p>
-                      <Badge variant="secondary">{activity.type}</Badge>
+                      <p className="text-sm font-medium">{log.action}</p>
+                      <Badge variant="secondary">{log.entityType}</Badge>
                     </div>
                     <p className="text-sm text-muted-foreground">
-                      {activity.description}
+                      بواسطة {log.actor?.name ?? "غير معروف"}
                     </p>
                   </div>
 
                   <span className="shrink-0 text-xs text-muted-foreground">
-                    {activity.time}
+                    {timeAgo(log.createdAt)}
                   </span>
                 </div>
               ))}
@@ -235,10 +248,12 @@ export default function DashboardPage() {
 
             <div className="space-y-2">
               <div className="flex justify-between text-sm">
-                <span>الأدوات المنشورة</span>
-                <span className="font-medium">12 / 15</span>
+                <span>الحسابات النشطة</span>
+                <span className="font-medium">
+                  {users.active} / {users.total}
+                </span>
               </div>
-              <Progress value={80} />
+              <Progress value={activePercent} />
             </div>
 
             <div className="rounded-lg bg-muted/50 p-3">
@@ -257,7 +272,7 @@ export default function DashboardPage() {
                 size="sm"
                 className="mt-3 w-full"
               >
-                <a href="/suggestions">أرسل اقتراحاً</a>
+                <Link href="/suggestions">أرسل اقتراحاً</Link>
               </Button>
             </div>
           </CardContent>

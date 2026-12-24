@@ -1,15 +1,13 @@
-import Link from "next/link";
 import {
   FolderKanban,
   FolderPlus,
-  UserCheck,
   UserPlus,
   Users,
-  UsersRound,
+  UsersRound
 } from "lucide-react";
+import Link from "next/link";
 
-import { getOverview } from "@/actions/get-actions";
-import { Badge } from "@/components/ui/badge";
+import { getAdminOverview } from "@/actions/get-actions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -46,7 +44,7 @@ const actions = [
 ];
 
 export default async function AdminPage() {
-  const overview = await getOverview();
+  const overview = await getAdminOverview();
 
   const stats = [
     {
