@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   CheckCircle2,
   ClipboardList,
@@ -6,13 +7,13 @@ import {
   MessageSquareText,
   Plus,
 } from "lucide-react";
-import Link from "next/link";
 
+import { getSuggestionsOverview } from "@/actions/get-actions";
 import { PageHeader } from "@/components/shared/page-header";
+import { SuggestionCard } from "@/components/susggestions/suggestion-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { getSuggestionsOverview } from "@/actions/get-actions";
 import { categoryLabels } from "@/lib/suggestions/labels";
 
 const dateFormat = new Intl.DateTimeFormat("en-CA", {
@@ -23,7 +24,11 @@ export default async function SuggestionsPage() {
   const { suggestions, stats: counts } = await getSuggestionsOverview();
 
   const stats = [
-    { title: "إجمالي الاقتراحات", value: counts.total, icon: MessageSquareText },
+    {
+      title: "إجمالي الاقتراحات",
+      value: counts.total,
+      icon: MessageSquareText,
+    },
     { title: "قيد المراجعة", value: counts.underReview, icon: Clock },
     { title: "تم تنفيذها", value: counts.implemented, icon: CheckCircle2 },
   ];
@@ -79,36 +84,12 @@ export default async function SuggestionsPage() {
         {suggestions.length > 0 ? (
           <div className="space-y-3">
             {suggestions.map((suggestion) => (
-              <Card key={suggestion.id}>
-                <CardContent className="flex flex-col justify-between gap-3 p-5 sm:flex-row sm:items-center">
-                  <div className="min-w-0 space-y-2">
-                    <h3 className="font-medium">{suggestion.title}</h3>
-                    <p className="whitespace-pre-line break-words text-sm text-muted-foreground">
-                      {suggestion.description}
-                    </p>
-                    {suggestion.reviewNote && (
-                      <p className="text-sm">
-                        ملاحظة المراجعة: {suggestion.reviewNote}
-                      </p>
-                    )}
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge variant="outline">
-                        {categoryLabels[suggestion.category]}
-                      </Badge>
-                      <span className="text-xs text-muted-foreground">
-                        {suggestion.author.name} ·{" "}
-                        {dateFormat
-                          .format(suggestion.createdAt)
-                          .replaceAll("-", "/")}
-                      </span>
-                    </div>
-                  </div>
-
-                  <Badge variant="secondary">
-                    {/* {categoryLabels[suggestion.status]} */}
-                  </Badge>
-                </CardContent>
-              </Card>
+              <SuggestionCard
+                key={suggestion.id}
+                suggestion={suggestion}
+                categoryLabels={categoryLabels}
+                isAdmin={true}
+              />
             ))}
           </div>
         ) : (
