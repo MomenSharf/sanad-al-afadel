@@ -1,48 +1,33 @@
-
 import {
-  Lightbulb,
-  Plus,
-  MessageSquareText,
-  Clock,
   CheckCircle2,
   ClipboardList,
+  Clock,
+  Lightbulb,
+  MessageSquareText,
+  Plus,
 } from "lucide-react";
 import Link from "next/link";
 
 import { PageHeader } from "@/components/shared/page-header";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { getSuggestionsOverview } from "@/actions/get-actions";
+import { categoryLabels } from "@/lib/suggestions/labels";
 
-const suggestions = [
-  {
-    title: "تحسين آلية توزيع العملاء",
-    description: "اقتراح تطوير طريقة توزيع العملاء على المحصلين.",
-    category: "تحسين العمليات",
-    status: "قيد المراجعة",
-    date: "2026/12/10",
-  },
-];
+const dateFormat = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Africa/Cairo",
+});
 
-const stats = [
-  {
-    title: "إجمالي الاقتراحات",
-    value: "—",
-    icon: MessageSquareText,
-  },
-  {
-    title: "قيد المراجعة",
-    value: "—",
-    icon: Clock,
-  },
-  {
-    title: "تم تنفيذها",
-    value: "—",
-    icon: CheckCircle2,
-  },
-];
+export default async function SuggestionsPage() {
+  const { suggestions, stats: counts } = await getSuggestionsOverview();
 
-export default function SuggestionsPage() {
+  const stats = [
+    { title: "إجمالي الاقتراحات", value: counts.total, icon: MessageSquareText },
+    { title: "قيد المراجعة", value: counts.underReview, icon: Clock },
+    { title: "تم تنفيذها", value: counts.implemented, icon: CheckCircle2 },
+  ];
+
   return (
     <div className="space-y-6">
       <PageHeader
@@ -84,34 +69,44 @@ export default function SuggestionsPage() {
       </section>
 
       <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <div className="space-y-1">
-            <h2 className="font-semibold">أحدث الاقتراحات</h2>
-            <p className="text-sm text-muted-foreground">
-              تابع الاقتراحات وحالة مراجعتها.
-            </p>
-          </div>
+        <div className="space-y-1">
+          <h2 className="font-semibold">أحدث الاقتراحات</h2>
+          <p className="text-sm text-muted-foreground">
+            تابع الاقتراحات وحالة مراجعتها.
+          </p>
         </div>
 
         {suggestions.length > 0 ? (
           <div className="space-y-3">
             {suggestions.map((suggestion) => (
-              <Card key={suggestion.title}>
+              <Card key={suggestion.id}>
                 <CardContent className="flex flex-col justify-between gap-3 p-5 sm:flex-row sm:items-center">
-                  <div className="space-y-2">
+                  <div className="min-w-0 space-y-2">
                     <h3 className="font-medium">{suggestion.title}</h3>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="whitespace-pre-line break-words text-sm text-muted-foreground">
                       {suggestion.description}
                     </p>
+                    {suggestion.reviewNote && (
+                      <p className="text-sm">
+                        ملاحظة المراجعة: {suggestion.reviewNote}
+                      </p>
+                    )}
                     <div className="flex flex-wrap items-center gap-2">
-                      <Badge variant="outline">{suggestion.category}</Badge>
+                      <Badge variant="outline">
+                        {categoryLabels[suggestion.category]}
+                      </Badge>
                       <span className="text-xs text-muted-foreground">
-                        {suggestion.date}
+                        {suggestion.author.name} ·{" "}
+                        {dateFormat
+                          .format(suggestion.createdAt)
+                          .replaceAll("-", "/")}
                       </span>
                     </div>
                   </div>
 
-                  <Badge variant="secondary">{suggestion.status}</Badge>
+                  <Badge variant="secondary">
+                    {/* {categoryLabels[suggestion.status]} */}
+                  </Badge>
                 </CardContent>
               </Card>
             ))}

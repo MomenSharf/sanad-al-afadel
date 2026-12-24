@@ -17,6 +17,7 @@ import {
 } from "@/components/form-fields";
 import { createTeamSchema } from "@/lib/validations/team";
 import { createTeamAction } from "@/actions/team-actions";
+import { useRouter } from "next/navigation";
 
 type TeamInput = z.input<typeof createTeamSchema>;
 type TeamData = z.output<typeof createTeamSchema>;
@@ -24,11 +25,12 @@ type TeamData = z.output<typeof createTeamSchema>;
 type Props = {
   /** Active users with role SUPERVISOR */
   supervisors: { id: string; name: string }[];
-  onSuccess?: () => void;
 };
 
-export function CreateTeamForm({ supervisors, onSuccess }: Props) {
+export function CreateTeamForm({ supervisors }: Props) {
   const [isPending, startTransition] = useTransition();
+
+  const router = useRouter()
 
   const form = useForm<TeamInput, unknown, TeamData>({
     resolver: zodResolver(createTeamSchema),
@@ -53,7 +55,7 @@ export function CreateTeamForm({ supervisors, onSuccess }: Props) {
       if (result.ok) {
         toast.success("تم إنشاء الفريق بنجاح");
         form.reset();
-        onSuccess?.();
+        router.push('/admin/teams')
         return;
       }
 

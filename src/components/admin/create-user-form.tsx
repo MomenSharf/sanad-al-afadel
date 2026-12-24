@@ -29,6 +29,7 @@ import {
   type CreateUserData,
   type CreateUserInput,
 } from "@/lib/validations/user";
+import { useRouter } from "next/navigation";
 
 const ROLE_OPTIONS = ROLES.map((role) => ({
   value: role,
@@ -37,11 +38,12 @@ const ROLE_OPTIONS = ROLES.map((role) => ({
 
 type Props = {
   teams: { id: string; name: string }[];
-  onSuccess?: () => void;
 };
 
 //  import updateUserSchema
-export function CreateUserForm({ teams, onSuccess,  }: Props) {
+export function CreateUserForm({ teams, }: Props) {
+  const router = useRouter()
+
   const form = useForm<CreateUserInput, unknown, CreateUserData>({
     resolver: zodResolver(createUserSchema),
     mode: "onTouched",
@@ -57,6 +59,7 @@ export function CreateUserForm({ teams, onSuccess,  }: Props) {
       isActive: true,
     },
   });
+  
 
   const { control } = form;
   const { isSubmitting } = form.formState;
@@ -79,7 +82,8 @@ export function CreateUserForm({ teams, onSuccess,  }: Props) {
 
     toast.success("تم إنشاء المستخدم بنجاح");
     form.reset();
-    onSuccess?.();
+        router.push('/admin/teams')
+    
   }
 
   return (

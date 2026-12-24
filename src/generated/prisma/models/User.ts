@@ -335,6 +335,8 @@ export type UserWhereInput = {
   auditLogs?: Prisma.AuditLogListRelationFilter
   importJobs?: Prisma.ImportJobListRelationFilter
   portfolios?: Prisma.PortfolioListRelationFilter
+  suggestions?: Prisma.SuggestionListRelationFilter
+  reviewedSuggestions?: Prisma.SuggestionListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -364,6 +366,8 @@ export type UserOrderByWithRelationInput = {
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
   importJobs?: Prisma.ImportJobOrderByRelationAggregateInput
   portfolios?: Prisma.PortfolioOrderByRelationAggregateInput
+  suggestions?: Prisma.SuggestionOrderByRelationAggregateInput
+  reviewedSuggestions?: Prisma.SuggestionOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -396,6 +400,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   auditLogs?: Prisma.AuditLogListRelationFilter
   importJobs?: Prisma.ImportJobListRelationFilter
   portfolios?: Prisma.PortfolioListRelationFilter
+  suggestions?: Prisma.SuggestionListRelationFilter
+  reviewedSuggestions?: Prisma.SuggestionListRelationFilter
 }, "id" | "email" | "employeeCode">
 
 export type UserOrderByWithAggregationInput = {
@@ -476,6 +482,8 @@ export type UserCreateInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   importJobs?: Prisma.ImportJobCreateNestedManyWithoutCreatedByInput
   portfolios?: Prisma.PortfolioCreateNestedManyWithoutCreatedByInput
+  suggestions?: Prisma.SuggestionCreateNestedManyWithoutAuthorInput
+  reviewedSuggestions?: Prisma.SuggestionCreateNestedManyWithoutReviewerInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -504,6 +512,8 @@ export type UserUncheckedCreateInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutCreatedByInput
   portfolios?: Prisma.PortfolioUncheckedCreateNestedManyWithoutCreatedByInput
+  suggestions?: Prisma.SuggestionUncheckedCreateNestedManyWithoutAuthorInput
+  reviewedSuggestions?: Prisma.SuggestionUncheckedCreateNestedManyWithoutReviewerInput
 }
 
 export type UserUpdateInput = {
@@ -532,6 +542,8 @@ export type UserUpdateInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   importJobs?: Prisma.ImportJobUpdateManyWithoutCreatedByNestedInput
   portfolios?: Prisma.PortfolioUpdateManyWithoutCreatedByNestedInput
+  suggestions?: Prisma.SuggestionUpdateManyWithoutAuthorNestedInput
+  reviewedSuggestions?: Prisma.SuggestionUpdateManyWithoutReviewerNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -560,6 +572,8 @@ export type UserUncheckedUpdateInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutCreatedByNestedInput
   portfolios?: Prisma.PortfolioUncheckedUpdateManyWithoutCreatedByNestedInput
+  suggestions?: Prisma.SuggestionUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewedSuggestions?: Prisma.SuggestionUncheckedUpdateManyWithoutReviewerNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -871,6 +885,36 @@ export type UserUpdateOneRequiredWithoutPortfoliosNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPortfoliosInput, Prisma.UserUpdateWithoutPortfoliosInput>, Prisma.UserUncheckedUpdateWithoutPortfoliosInput>
 }
 
+export type UserCreateNestedOneWithoutSuggestionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSuggestionsInput, Prisma.UserUncheckedCreateWithoutSuggestionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSuggestionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutReviewedSuggestionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedSuggestionsInput, Prisma.UserUncheckedCreateWithoutReviewedSuggestionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedSuggestionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSuggestionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSuggestionsInput, Prisma.UserUncheckedCreateWithoutSuggestionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSuggestionsInput
+  upsert?: Prisma.UserUpsertWithoutSuggestionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSuggestionsInput, Prisma.UserUpdateWithoutSuggestionsInput>, Prisma.UserUncheckedUpdateWithoutSuggestionsInput>
+}
+
+export type UserUpdateOneWithoutReviewedSuggestionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedSuggestionsInput, Prisma.UserUncheckedCreateWithoutReviewedSuggestionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedSuggestionsInput
+  upsert?: Prisma.UserUpsertWithoutReviewedSuggestionsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewedSuggestionsInput, Prisma.UserUpdateWithoutReviewedSuggestionsInput>, Prisma.UserUncheckedUpdateWithoutReviewedSuggestionsInput>
+}
+
 export type UserCreateNestedOneWithoutImportJobsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutImportJobsInput, Prisma.UserUncheckedCreateWithoutImportJobsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutImportJobsInput
@@ -910,6 +954,8 @@ export type UserCreateWithoutSessionsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   importJobs?: Prisma.ImportJobCreateNestedManyWithoutCreatedByInput
   portfolios?: Prisma.PortfolioCreateNestedManyWithoutCreatedByInput
+  suggestions?: Prisma.SuggestionCreateNestedManyWithoutAuthorInput
+  reviewedSuggestions?: Prisma.SuggestionCreateNestedManyWithoutReviewerInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -937,6 +983,8 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutCreatedByInput
   portfolios?: Prisma.PortfolioUncheckedCreateNestedManyWithoutCreatedByInput
+  suggestions?: Prisma.SuggestionUncheckedCreateNestedManyWithoutAuthorInput
+  reviewedSuggestions?: Prisma.SuggestionUncheckedCreateNestedManyWithoutReviewerInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -980,6 +1028,8 @@ export type UserUpdateWithoutSessionsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   importJobs?: Prisma.ImportJobUpdateManyWithoutCreatedByNestedInput
   portfolios?: Prisma.PortfolioUpdateManyWithoutCreatedByNestedInput
+  suggestions?: Prisma.SuggestionUpdateManyWithoutAuthorNestedInput
+  reviewedSuggestions?: Prisma.SuggestionUpdateManyWithoutReviewerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -1007,6 +1057,8 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutCreatedByNestedInput
   portfolios?: Prisma.PortfolioUncheckedUpdateManyWithoutCreatedByNestedInput
+  suggestions?: Prisma.SuggestionUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewedSuggestions?: Prisma.SuggestionUncheckedUpdateManyWithoutReviewerNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -1034,6 +1086,8 @@ export type UserCreateWithoutAccountsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   importJobs?: Prisma.ImportJobCreateNestedManyWithoutCreatedByInput
   portfolios?: Prisma.PortfolioCreateNestedManyWithoutCreatedByInput
+  suggestions?: Prisma.SuggestionCreateNestedManyWithoutAuthorInput
+  reviewedSuggestions?: Prisma.SuggestionCreateNestedManyWithoutReviewerInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -1061,6 +1115,8 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutCreatedByInput
   portfolios?: Prisma.PortfolioUncheckedCreateNestedManyWithoutCreatedByInput
+  suggestions?: Prisma.SuggestionUncheckedCreateNestedManyWithoutAuthorInput
+  reviewedSuggestions?: Prisma.SuggestionUncheckedCreateNestedManyWithoutReviewerInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -1104,6 +1160,8 @@ export type UserUpdateWithoutAccountsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   importJobs?: Prisma.ImportJobUpdateManyWithoutCreatedByNestedInput
   portfolios?: Prisma.PortfolioUpdateManyWithoutCreatedByNestedInput
+  suggestions?: Prisma.SuggestionUpdateManyWithoutAuthorNestedInput
+  reviewedSuggestions?: Prisma.SuggestionUpdateManyWithoutReviewerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -1131,6 +1189,8 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutCreatedByNestedInput
   portfolios?: Prisma.PortfolioUncheckedUpdateManyWithoutCreatedByNestedInput
+  suggestions?: Prisma.SuggestionUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewedSuggestions?: Prisma.SuggestionUncheckedUpdateManyWithoutReviewerNestedInput
 }
 
 export type UserCreateWithoutSupervisedTeamsInput = {
@@ -1158,6 +1218,8 @@ export type UserCreateWithoutSupervisedTeamsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   importJobs?: Prisma.ImportJobCreateNestedManyWithoutCreatedByInput
   portfolios?: Prisma.PortfolioCreateNestedManyWithoutCreatedByInput
+  suggestions?: Prisma.SuggestionCreateNestedManyWithoutAuthorInput
+  reviewedSuggestions?: Prisma.SuggestionCreateNestedManyWithoutReviewerInput
 }
 
 export type UserUncheckedCreateWithoutSupervisedTeamsInput = {
@@ -1185,6 +1247,8 @@ export type UserUncheckedCreateWithoutSupervisedTeamsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutCreatedByInput
   portfolios?: Prisma.PortfolioUncheckedCreateNestedManyWithoutCreatedByInput
+  suggestions?: Prisma.SuggestionUncheckedCreateNestedManyWithoutAuthorInput
+  reviewedSuggestions?: Prisma.SuggestionUncheckedCreateNestedManyWithoutReviewerInput
 }
 
 export type UserCreateOrConnectWithoutSupervisedTeamsInput = {
@@ -1217,6 +1281,8 @@ export type UserCreateWithoutTeamInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   importJobs?: Prisma.ImportJobCreateNestedManyWithoutCreatedByInput
   portfolios?: Prisma.PortfolioCreateNestedManyWithoutCreatedByInput
+  suggestions?: Prisma.SuggestionCreateNestedManyWithoutAuthorInput
+  reviewedSuggestions?: Prisma.SuggestionCreateNestedManyWithoutReviewerInput
 }
 
 export type UserUncheckedCreateWithoutTeamInput = {
@@ -1244,6 +1310,8 @@ export type UserUncheckedCreateWithoutTeamInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutCreatedByInput
   portfolios?: Prisma.PortfolioUncheckedCreateNestedManyWithoutCreatedByInput
+  suggestions?: Prisma.SuggestionUncheckedCreateNestedManyWithoutAuthorInput
+  reviewedSuggestions?: Prisma.SuggestionUncheckedCreateNestedManyWithoutReviewerInput
 }
 
 export type UserCreateOrConnectWithoutTeamInput = {
@@ -1292,6 +1360,8 @@ export type UserUpdateWithoutSupervisedTeamsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   importJobs?: Prisma.ImportJobUpdateManyWithoutCreatedByNestedInput
   portfolios?: Prisma.PortfolioUpdateManyWithoutCreatedByNestedInput
+  suggestions?: Prisma.SuggestionUpdateManyWithoutAuthorNestedInput
+  reviewedSuggestions?: Prisma.SuggestionUpdateManyWithoutReviewerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSupervisedTeamsInput = {
@@ -1319,6 +1389,8 @@ export type UserUncheckedUpdateWithoutSupervisedTeamsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutCreatedByNestedInput
   portfolios?: Prisma.PortfolioUncheckedUpdateManyWithoutCreatedByNestedInput
+  suggestions?: Prisma.SuggestionUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewedSuggestions?: Prisma.SuggestionUncheckedUpdateManyWithoutReviewerNestedInput
 }
 
 export type UserUpsertWithWhereUniqueWithoutTeamInput = {
@@ -1387,6 +1459,8 @@ export type UserCreateWithoutAuditLogsInput = {
   supervisedTeams?: Prisma.TeamCreateNestedManyWithoutSupervisorInput
   importJobs?: Prisma.ImportJobCreateNestedManyWithoutCreatedByInput
   portfolios?: Prisma.PortfolioCreateNestedManyWithoutCreatedByInput
+  suggestions?: Prisma.SuggestionCreateNestedManyWithoutAuthorInput
+  reviewedSuggestions?: Prisma.SuggestionCreateNestedManyWithoutReviewerInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -1414,6 +1488,8 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   supervisedTeams?: Prisma.TeamUncheckedCreateNestedManyWithoutSupervisorInput
   importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutCreatedByInput
   portfolios?: Prisma.PortfolioUncheckedCreateNestedManyWithoutCreatedByInput
+  suggestions?: Prisma.SuggestionUncheckedCreateNestedManyWithoutAuthorInput
+  reviewedSuggestions?: Prisma.SuggestionUncheckedCreateNestedManyWithoutReviewerInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -1457,6 +1533,8 @@ export type UserUpdateWithoutAuditLogsInput = {
   supervisedTeams?: Prisma.TeamUpdateManyWithoutSupervisorNestedInput
   importJobs?: Prisma.ImportJobUpdateManyWithoutCreatedByNestedInput
   portfolios?: Prisma.PortfolioUpdateManyWithoutCreatedByNestedInput
+  suggestions?: Prisma.SuggestionUpdateManyWithoutAuthorNestedInput
+  reviewedSuggestions?: Prisma.SuggestionUpdateManyWithoutReviewerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -1484,6 +1562,8 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   supervisedTeams?: Prisma.TeamUncheckedUpdateManyWithoutSupervisorNestedInput
   importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutCreatedByNestedInput
   portfolios?: Prisma.PortfolioUncheckedUpdateManyWithoutCreatedByNestedInput
+  suggestions?: Prisma.SuggestionUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewedSuggestions?: Prisma.SuggestionUncheckedUpdateManyWithoutReviewerNestedInput
 }
 
 export type UserCreateWithoutPortfoliosInput = {
@@ -1511,6 +1591,8 @@ export type UserCreateWithoutPortfoliosInput = {
   supervisedTeams?: Prisma.TeamCreateNestedManyWithoutSupervisorInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   importJobs?: Prisma.ImportJobCreateNestedManyWithoutCreatedByInput
+  suggestions?: Prisma.SuggestionCreateNestedManyWithoutAuthorInput
+  reviewedSuggestions?: Prisma.SuggestionCreateNestedManyWithoutReviewerInput
 }
 
 export type UserUncheckedCreateWithoutPortfoliosInput = {
@@ -1538,6 +1620,8 @@ export type UserUncheckedCreateWithoutPortfoliosInput = {
   supervisedTeams?: Prisma.TeamUncheckedCreateNestedManyWithoutSupervisorInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutCreatedByInput
+  suggestions?: Prisma.SuggestionUncheckedCreateNestedManyWithoutAuthorInput
+  reviewedSuggestions?: Prisma.SuggestionUncheckedCreateNestedManyWithoutReviewerInput
 }
 
 export type UserCreateOrConnectWithoutPortfoliosInput = {
@@ -1581,6 +1665,8 @@ export type UserUpdateWithoutPortfoliosInput = {
   supervisedTeams?: Prisma.TeamUpdateManyWithoutSupervisorNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   importJobs?: Prisma.ImportJobUpdateManyWithoutCreatedByNestedInput
+  suggestions?: Prisma.SuggestionUpdateManyWithoutAuthorNestedInput
+  reviewedSuggestions?: Prisma.SuggestionUpdateManyWithoutReviewerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPortfoliosInput = {
@@ -1608,6 +1694,272 @@ export type UserUncheckedUpdateWithoutPortfoliosInput = {
   supervisedTeams?: Prisma.TeamUncheckedUpdateManyWithoutSupervisorNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutCreatedByNestedInput
+  suggestions?: Prisma.SuggestionUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewedSuggestions?: Prisma.SuggestionUncheckedUpdateManyWithoutReviewerNestedInput
+}
+
+export type UserCreateWithoutSuggestionsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: $Enums.Role
+  employeeCode?: string | null
+  phone?: string | null
+  jobTitle?: string | null
+  passwordChangedAt?: Date | string | null
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
+  lastLoginAt?: Date | string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  team?: Prisma.TeamCreateNestedOneWithoutMembersInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  supervisedTeams?: Prisma.TeamCreateNestedManyWithoutSupervisorInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutCreatedByInput
+  portfolios?: Prisma.PortfolioCreateNestedManyWithoutCreatedByInput
+  reviewedSuggestions?: Prisma.SuggestionCreateNestedManyWithoutReviewerInput
+}
+
+export type UserUncheckedCreateWithoutSuggestionsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: $Enums.Role
+  employeeCode?: string | null
+  phone?: string | null
+  jobTitle?: string | null
+  passwordChangedAt?: Date | string | null
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
+  lastLoginAt?: Date | string | null
+  teamId?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  supervisedTeams?: Prisma.TeamUncheckedCreateNestedManyWithoutSupervisorInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutCreatedByInput
+  portfolios?: Prisma.PortfolioUncheckedCreateNestedManyWithoutCreatedByInput
+  reviewedSuggestions?: Prisma.SuggestionUncheckedCreateNestedManyWithoutReviewerInput
+}
+
+export type UserCreateOrConnectWithoutSuggestionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSuggestionsInput, Prisma.UserUncheckedCreateWithoutSuggestionsInput>
+}
+
+export type UserCreateWithoutReviewedSuggestionsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: $Enums.Role
+  employeeCode?: string | null
+  phone?: string | null
+  jobTitle?: string | null
+  passwordChangedAt?: Date | string | null
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
+  lastLoginAt?: Date | string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  team?: Prisma.TeamCreateNestedOneWithoutMembersInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  supervisedTeams?: Prisma.TeamCreateNestedManyWithoutSupervisorInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  importJobs?: Prisma.ImportJobCreateNestedManyWithoutCreatedByInput
+  portfolios?: Prisma.PortfolioCreateNestedManyWithoutCreatedByInput
+  suggestions?: Prisma.SuggestionCreateNestedManyWithoutAuthorInput
+}
+
+export type UserUncheckedCreateWithoutReviewedSuggestionsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: $Enums.Role
+  employeeCode?: string | null
+  phone?: string | null
+  jobTitle?: string | null
+  passwordChangedAt?: Date | string | null
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
+  lastLoginAt?: Date | string | null
+  teamId?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  supervisedTeams?: Prisma.TeamUncheckedCreateNestedManyWithoutSupervisorInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  importJobs?: Prisma.ImportJobUncheckedCreateNestedManyWithoutCreatedByInput
+  portfolios?: Prisma.PortfolioUncheckedCreateNestedManyWithoutCreatedByInput
+  suggestions?: Prisma.SuggestionUncheckedCreateNestedManyWithoutAuthorInput
+}
+
+export type UserCreateOrConnectWithoutReviewedSuggestionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedSuggestionsInput, Prisma.UserUncheckedCreateWithoutReviewedSuggestionsInput>
+}
+
+export type UserUpsertWithoutSuggestionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSuggestionsInput, Prisma.UserUncheckedUpdateWithoutSuggestionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSuggestionsInput, Prisma.UserUncheckedCreateWithoutSuggestionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSuggestionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSuggestionsInput, Prisma.UserUncheckedUpdateWithoutSuggestionsInput>
+}
+
+export type UserUpdateWithoutSuggestionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  team?: Prisma.TeamUpdateOneWithoutMembersNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  supervisedTeams?: Prisma.TeamUpdateManyWithoutSupervisorNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  importJobs?: Prisma.ImportJobUpdateManyWithoutCreatedByNestedInput
+  portfolios?: Prisma.PortfolioUpdateManyWithoutCreatedByNestedInput
+  reviewedSuggestions?: Prisma.SuggestionUpdateManyWithoutReviewerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSuggestionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  supervisedTeams?: Prisma.TeamUncheckedUpdateManyWithoutSupervisorNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutCreatedByNestedInput
+  portfolios?: Prisma.PortfolioUncheckedUpdateManyWithoutCreatedByNestedInput
+  reviewedSuggestions?: Prisma.SuggestionUncheckedUpdateManyWithoutReviewerNestedInput
+}
+
+export type UserUpsertWithoutReviewedSuggestionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReviewedSuggestionsInput, Prisma.UserUncheckedUpdateWithoutReviewedSuggestionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedSuggestionsInput, Prisma.UserUncheckedCreateWithoutReviewedSuggestionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReviewedSuggestionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReviewedSuggestionsInput, Prisma.UserUncheckedUpdateWithoutReviewedSuggestionsInput>
+}
+
+export type UserUpdateWithoutReviewedSuggestionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  team?: Prisma.TeamUpdateOneWithoutMembersNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  supervisedTeams?: Prisma.TeamUpdateManyWithoutSupervisorNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  importJobs?: Prisma.ImportJobUpdateManyWithoutCreatedByNestedInput
+  portfolios?: Prisma.PortfolioUpdateManyWithoutCreatedByNestedInput
+  suggestions?: Prisma.SuggestionUpdateManyWithoutAuthorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReviewedSuggestionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  supervisedTeams?: Prisma.TeamUncheckedUpdateManyWithoutSupervisorNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutCreatedByNestedInput
+  portfolios?: Prisma.PortfolioUncheckedUpdateManyWithoutCreatedByNestedInput
+  suggestions?: Prisma.SuggestionUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutImportJobsInput = {
@@ -1635,6 +1987,8 @@ export type UserCreateWithoutImportJobsInput = {
   supervisedTeams?: Prisma.TeamCreateNestedManyWithoutSupervisorInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   portfolios?: Prisma.PortfolioCreateNestedManyWithoutCreatedByInput
+  suggestions?: Prisma.SuggestionCreateNestedManyWithoutAuthorInput
+  reviewedSuggestions?: Prisma.SuggestionCreateNestedManyWithoutReviewerInput
 }
 
 export type UserUncheckedCreateWithoutImportJobsInput = {
@@ -1662,6 +2016,8 @@ export type UserUncheckedCreateWithoutImportJobsInput = {
   supervisedTeams?: Prisma.TeamUncheckedCreateNestedManyWithoutSupervisorInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   portfolios?: Prisma.PortfolioUncheckedCreateNestedManyWithoutCreatedByInput
+  suggestions?: Prisma.SuggestionUncheckedCreateNestedManyWithoutAuthorInput
+  reviewedSuggestions?: Prisma.SuggestionUncheckedCreateNestedManyWithoutReviewerInput
 }
 
 export type UserCreateOrConnectWithoutImportJobsInput = {
@@ -1705,6 +2061,8 @@ export type UserUpdateWithoutImportJobsInput = {
   supervisedTeams?: Prisma.TeamUpdateManyWithoutSupervisorNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   portfolios?: Prisma.PortfolioUpdateManyWithoutCreatedByNestedInput
+  suggestions?: Prisma.SuggestionUpdateManyWithoutAuthorNestedInput
+  reviewedSuggestions?: Prisma.SuggestionUpdateManyWithoutReviewerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutImportJobsInput = {
@@ -1732,6 +2090,8 @@ export type UserUncheckedUpdateWithoutImportJobsInput = {
   supervisedTeams?: Prisma.TeamUncheckedUpdateManyWithoutSupervisorNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   portfolios?: Prisma.PortfolioUncheckedUpdateManyWithoutCreatedByNestedInput
+  suggestions?: Prisma.SuggestionUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewedSuggestions?: Prisma.SuggestionUncheckedUpdateManyWithoutReviewerNestedInput
 }
 
 export type UserCreateManyTeamInput = {
@@ -1780,6 +2140,8 @@ export type UserUpdateWithoutTeamInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   importJobs?: Prisma.ImportJobUpdateManyWithoutCreatedByNestedInput
   portfolios?: Prisma.PortfolioUpdateManyWithoutCreatedByNestedInput
+  suggestions?: Prisma.SuggestionUpdateManyWithoutAuthorNestedInput
+  reviewedSuggestions?: Prisma.SuggestionUpdateManyWithoutReviewerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeamInput = {
@@ -1807,6 +2169,8 @@ export type UserUncheckedUpdateWithoutTeamInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   importJobs?: Prisma.ImportJobUncheckedUpdateManyWithoutCreatedByNestedInput
   portfolios?: Prisma.PortfolioUncheckedUpdateManyWithoutCreatedByNestedInput
+  suggestions?: Prisma.SuggestionUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewedSuggestions?: Prisma.SuggestionUncheckedUpdateManyWithoutReviewerNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutTeamInput = {
@@ -1842,6 +2206,8 @@ export type UserCountOutputType = {
   auditLogs: number
   importJobs: number
   portfolios: number
+  suggestions: number
+  reviewedSuggestions: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1851,6 +2217,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
   importJobs?: boolean | UserCountOutputTypeCountImportJobsArgs
   portfolios?: boolean | UserCountOutputTypeCountPortfoliosArgs
+  suggestions?: boolean | UserCountOutputTypeCountSuggestionsArgs
+  reviewedSuggestions?: boolean | UserCountOutputTypeCountReviewedSuggestionsArgs
 }
 
 /**
@@ -1905,6 +2273,20 @@ export type UserCountOutputTypeCountPortfoliosArgs<ExtArgs extends runtime.Types
   where?: Prisma.PortfolioWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSuggestionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SuggestionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReviewedSuggestionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SuggestionWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1933,6 +2315,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   importJobs?: boolean | Prisma.User$importJobsArgs<ExtArgs>
   portfolios?: boolean | Prisma.User$portfoliosArgs<ExtArgs>
+  suggestions?: boolean | Prisma.User$suggestionsArgs<ExtArgs>
+  reviewedSuggestions?: boolean | Prisma.User$reviewedSuggestionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2013,6 +2397,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   importJobs?: boolean | Prisma.User$importJobsArgs<ExtArgs>
   portfolios?: boolean | Prisma.User$portfoliosArgs<ExtArgs>
+  suggestions?: boolean | Prisma.User$suggestionsArgs<ExtArgs>
+  reviewedSuggestions?: boolean | Prisma.User$reviewedSuggestionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2032,6 +2418,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
     importJobs: Prisma.$ImportJobPayload<ExtArgs>[]
     portfolios: Prisma.$PortfolioPayload<ExtArgs>[]
+    suggestions: Prisma.$SuggestionPayload<ExtArgs>[]
+    reviewedSuggestions: Prisma.$SuggestionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2454,6 +2842,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   importJobs<T extends Prisma.User$importJobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$importJobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImportJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   portfolios<T extends Prisma.User$portfoliosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$portfoliosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PortfolioPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  suggestions<T extends Prisma.User$suggestionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$suggestionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SuggestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviewedSuggestions<T extends Prisma.User$reviewedSuggestionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedSuggestionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SuggestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3063,6 +3453,54 @@ export type User$portfoliosArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.PortfolioScalarFieldEnum | Prisma.PortfolioScalarFieldEnum[]
+}
+
+/**
+ * User.suggestions
+ */
+export type User$suggestionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Suggestion
+   */
+  select?: Prisma.SuggestionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Suggestion
+   */
+  omit?: Prisma.SuggestionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SuggestionInclude<ExtArgs> | null
+  where?: Prisma.SuggestionWhereInput
+  orderBy?: Prisma.SuggestionOrderByWithRelationInput | Prisma.SuggestionOrderByWithRelationInput[]
+  cursor?: Prisma.SuggestionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SuggestionScalarFieldEnum | Prisma.SuggestionScalarFieldEnum[]
+}
+
+/**
+ * User.reviewedSuggestions
+ */
+export type User$reviewedSuggestionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Suggestion
+   */
+  select?: Prisma.SuggestionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Suggestion
+   */
+  omit?: Prisma.SuggestionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SuggestionInclude<ExtArgs> | null
+  where?: Prisma.SuggestionWhereInput
+  orderBy?: Prisma.SuggestionOrderByWithRelationInput | Prisma.SuggestionOrderByWithRelationInput[]
+  cursor?: Prisma.SuggestionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SuggestionScalarFieldEnum | Prisma.SuggestionScalarFieldEnum[]
 }
 
 /**

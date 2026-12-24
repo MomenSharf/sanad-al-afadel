@@ -28,3 +28,24 @@ export const ImportStatus = {
 } as const
 
 export type ImportStatus = (typeof ImportStatus)[keyof typeof ImportStatus]
+
+
+export const SuggestionCategory = {
+  OPERATIONS: 'OPERATIONS',
+  SYSTEM: 'SYSTEM',
+  WORKPLACE: 'WORKPLACE',
+  TRAINING: 'TRAINING',
+  OTHER: 'OTHER'
+} as const
+
+export type SuggestionCategory = (typeof SuggestionCategory)[keyof typeof SuggestionCategory]
+
+
+export const SuggestionStatus = {
+  UNDER_REVIEW: 'UNDER_REVIEW',
+  APPROVED: 'APPROVED',
+  IMPLEMENTED: 'IMPLEMENTED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type SuggestionStatus = (typeof SuggestionStatus)[keyof typeof SuggestionStatus]

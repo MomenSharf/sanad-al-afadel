@@ -21,6 +21,7 @@ import {
   FieldSet,
 } from "@/components/ui/field";
 import { createProjectSchema } from "@/lib/validations/project";
+import { useRouter } from "next/navigation";
 
 type ProjectInput = z.input<typeof createProjectSchema>;
 type ProjectData = z.output<typeof createProjectSchema>;
@@ -28,11 +29,11 @@ type ProjectData = z.output<typeof createProjectSchema>;
 type Props = {
   /** Active teams that can be attached to the project */
   teams: { id: string; name: string }[];
-  onSuccess?: () => void;
 };
 
-export function CreateProjectForm({ teams, onSuccess }: Props) {
+export function CreateProjectForm({ teams }: Props) {
   const [isPending, startTransition] = useTransition();
+  const router = useRouter()
 
   const form = useForm<ProjectInput, unknown, ProjectData>({
     resolver: zodResolver(createProjectSchema),
@@ -52,7 +53,8 @@ export function CreateProjectForm({ teams, onSuccess }: Props) {
       if (result.ok) {
         toast.success("تم إنشاء المشروع بنجاح");
         form.reset();
-        onSuccess?.();
+        router.push('/admin/teams')
+
         return;
       }
 

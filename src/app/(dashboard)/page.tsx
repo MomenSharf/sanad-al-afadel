@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { getAdminOverview, getRecentActivity } from "@/actions/get-actions";
+import { RecentActivities } from "@/components/dashboard/recent-activities";
 
 // Change this path to where your get-actions.ts lives
 
@@ -187,49 +188,7 @@ export default async function DashboardPage() {
 
       {/* Activity and Information */}
       <section className="grid gap-4 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <div>
-                <CardTitle>آخر النشاطات</CardTitle>
-                <CardDescription className="mt-1">
-                  أحدث التحديثات على المنصة.
-                </CardDescription>
-              </div>
-              <Activity className="size-5 text-muted-foreground" />
-            </div>
-          </CardHeader>
-
-          <CardContent>
-            <div className="space-y-5">
-              {activities.length === 0 && (
-                <p className="text-sm text-muted-foreground">
-                  لا توجد نشاطات بعد.
-                </p>
-              )}
-
-              {activities.map((log) => (
-                <div key={log.id} className="flex items-start gap-3">
-                  <div className="mt-1 size-2 shrink-0 rounded-full bg-primary" />
-
-                  <div className="min-w-0 flex-1 space-y-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <p className="text-sm font-medium">{log.action}</p>
-                      <Badge variant="secondary">{log.entityType}</Badge>
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                      بواسطة {log.actor?.name ?? "غير معروف"}
-                    </p>
-                  </div>
-
-                  <span className="shrink-0 text-xs text-muted-foreground">
-                    {timeAgo(log.createdAt)}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+      <RecentActivities activities={activities} />
 
         <Card>
           <CardHeader>

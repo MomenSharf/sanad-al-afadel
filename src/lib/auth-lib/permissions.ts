@@ -9,6 +9,7 @@ export const statement = {
   import: ["create", "read"],
   audit: ["read"],
   portfolio: ["create", "read", "delete", "update"],
+  suggestion: ["create", "read", "delete", "update"],
 } as const;
 
 export const ac = createAccessControl(statement);
@@ -23,6 +24,7 @@ export const roles = {
     import: ["create", "read"],
     audit: ["read"],
     portfolio: ["create", "read", "delete"],
+    suggestion: ["create", "read", "update", "delete"],
   }),
   MANAGER: ac.newRole({
     user: ["list", "get"],
@@ -31,6 +33,7 @@ export const roles = {
     import: ["read"],
     audit: ["read"],
     portfolio: ["read"],
+    suggestion: ["read"],
   }),
   SUPERVISOR: ac.newRole({
     user: ["list", "get"],
@@ -38,14 +41,15 @@ export const roles = {
     project: ["read"],
     import: ["create", "read"],
     portfolio: ["read"],
+    suggestion: ["create", "read"],
   }),
   COLLECTOR: ac.newRole({
     team: ["read"],
     project: ["read"],
     portfolio: ["read"],
+    suggestion: ["create", "read"],
   }),
 };
-
 export type RoleName = keyof typeof roles;
 export type Permissions = {
   [K in keyof typeof statement]?: (typeof statement)[K][number][];

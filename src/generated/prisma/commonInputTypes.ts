@@ -283,6 +283,40 @@ export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
   _max?: Prisma.NestedJsonFilter<$PrismaModel>
 }
 
+export type EnumSuggestionCategoryFilter<$PrismaModel = never> = {
+  equals?: $Enums.SuggestionCategory | Prisma.EnumSuggestionCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.SuggestionCategory[] | Prisma.ListEnumSuggestionCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SuggestionCategory[] | Prisma.ListEnumSuggestionCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSuggestionCategoryFilter<$PrismaModel> | $Enums.SuggestionCategory
+}
+
+export type EnumSuggestionStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.SuggestionStatus | Prisma.EnumSuggestionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.SuggestionStatus[] | Prisma.ListEnumSuggestionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SuggestionStatus[] | Prisma.ListEnumSuggestionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSuggestionStatusFilter<$PrismaModel> | $Enums.SuggestionStatus
+}
+
+export type EnumSuggestionCategoryWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SuggestionCategory | Prisma.EnumSuggestionCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.SuggestionCategory[] | Prisma.ListEnumSuggestionCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SuggestionCategory[] | Prisma.ListEnumSuggestionCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSuggestionCategoryWithAggregatesFilter<$PrismaModel> | $Enums.SuggestionCategory
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSuggestionCategoryFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSuggestionCategoryFilter<$PrismaModel>
+}
+
+export type EnumSuggestionStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SuggestionStatus | Prisma.EnumSuggestionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.SuggestionStatus[] | Prisma.ListEnumSuggestionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SuggestionStatus[] | Prisma.ListEnumSuggestionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSuggestionStatusWithAggregatesFilter<$PrismaModel> | $Enums.SuggestionStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSuggestionStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSuggestionStatusFilter<$PrismaModel>
+}
+
 export type IntNullableFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
@@ -631,6 +665,40 @@ export type NestedJsonFilterBase<$PrismaModel = never> = {
   gt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   gte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+}
+
+export type NestedEnumSuggestionCategoryFilter<$PrismaModel = never> = {
+  equals?: $Enums.SuggestionCategory | Prisma.EnumSuggestionCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.SuggestionCategory[] | Prisma.ListEnumSuggestionCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SuggestionCategory[] | Prisma.ListEnumSuggestionCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSuggestionCategoryFilter<$PrismaModel> | $Enums.SuggestionCategory
+}
+
+export type NestedEnumSuggestionStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.SuggestionStatus | Prisma.EnumSuggestionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.SuggestionStatus[] | Prisma.ListEnumSuggestionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SuggestionStatus[] | Prisma.ListEnumSuggestionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSuggestionStatusFilter<$PrismaModel> | $Enums.SuggestionStatus
+}
+
+export type NestedEnumSuggestionCategoryWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SuggestionCategory | Prisma.EnumSuggestionCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.SuggestionCategory[] | Prisma.ListEnumSuggestionCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SuggestionCategory[] | Prisma.ListEnumSuggestionCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSuggestionCategoryWithAggregatesFilter<$PrismaModel> | $Enums.SuggestionCategory
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSuggestionCategoryFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSuggestionCategoryFilter<$PrismaModel>
+}
+
+export type NestedEnumSuggestionStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SuggestionStatus | Prisma.EnumSuggestionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.SuggestionStatus[] | Prisma.ListEnumSuggestionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SuggestionStatus[] | Prisma.ListEnumSuggestionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSuggestionStatusWithAggregatesFilter<$PrismaModel> | $Enums.SuggestionStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSuggestionStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSuggestionStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumImportStatusFilter<$PrismaModel = never> = {

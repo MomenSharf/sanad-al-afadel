@@ -62,6 +62,7 @@ export const ModelName = {
   AuditLog: 'AuditLog',
   Portfolio: 'Portfolio',
   PortfolioRecord: 'PortfolioRecord',
+  Suggestion: 'Suggestion',
   ImportJob: 'ImportJob'
 } as const
 
@@ -232,6 +233,23 @@ export const PortfolioRecordScalarFieldEnum = {
 } as const
 
 export type PortfolioRecordScalarFieldEnum = (typeof PortfolioRecordScalarFieldEnum)[keyof typeof PortfolioRecordScalarFieldEnum]
+
+
+export const SuggestionScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  description: 'description',
+  category: 'category',
+  status: 'status',
+  authorId: 'authorId',
+  reviewerId: 'reviewerId',
+  reviewNote: 'reviewNote',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SuggestionScalarFieldEnum = (typeof SuggestionScalarFieldEnum)[keyof typeof SuggestionScalarFieldEnum]
 
 
 export const ImportJobScalarFieldEnum = {

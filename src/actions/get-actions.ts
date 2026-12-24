@@ -8,6 +8,7 @@ import type { Prisma } from "@/generated/prisma/client";
 import { Role } from "@/generated/prisma/enums";
 import { auth } from "@/lib/auth-lib/auth";
 import prisma from "@/lib/prisma";
+import { redirect } from "next/navigation";
 
 /* ───────── Current user ───────── */
 
@@ -199,6 +200,41 @@ export async function getAdminOverview() {
     },
     teams,
     projects,
+  };
+}
+
+export async function getSuggestionsOverview() {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) redirect("/login");
+
+  const [suggestions, groups] = await Promise.all([
+    prisma.suggestion.findMany({
+      orderBy: { createdAt: "desc" },
+      take: 20,
+      select: {
+        id: true,
+        title: true,
+        description: true,
+        category: true,
+        status: true,
+        reviewNote: true,
+        createdAt: true,
+        author: { select: { name: true } },
+      },
+    }),
+    prisma.suggestion.groupBy({ by: ["status"], _count: { _all: true } }),
+  ]);
+
+  const count = (status: string) =>
+    groups.find((g) => g.status === status)?._count._all ?? 0;
+
+  return {
+    suggestions,
+    stats: {
+      total: groups.reduce((sum, g) => sum + g._count._all, 0),
+      underReview: count("UNDER_REVIEW"),
+      implemented: count("IMPLEMENTED"),
+    },
   };
 }
 
