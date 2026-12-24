@@ -79,15 +79,15 @@ function ShareProblem({ hasSolutions }: { hasSolutions: boolean }) {
         </p>
       </div>
 
-      <Button asChild className="group">
-        <Link href="/problems/new">
-          شاركنا مشكلتك
-          <ArrowLeft
-            className="size-4 transition-transform group-hover:-translate-x-1"
-            aria-hidden
-          />
-        </Link>
-      </Button>
+  <Button asChild className="group">
+  <Link href="/suggestions/new">
+    شاركنا اقتراحك
+    <ArrowLeft
+      className="size-4 transition-transform group-hover:-translate-x-1"
+      aria-hidden
+    />
+  </Link>
+</Button>
     </div>
   );
 }
