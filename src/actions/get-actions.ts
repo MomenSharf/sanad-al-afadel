@@ -165,27 +165,19 @@ export async function getRecentActivity() {
 /* ───────── Overview (نظرة عامة) ───────── */
 
 export async function getAdminOverview() {
-  const actor = await getActor();
-
-  const userWhere = userScope(actor);
-  const teamWhere: Prisma.TeamWhereInput = {
-    AND: [teamScope(actor), { isActive: true }],
-  };
-  const projectWhere: Prisma.ProjectWhereInput = {
-    AND: [projectScope(actor), { isActive: true }],
-  };
+  await getActor(); // login check only: no role check, no scope
 
   const [activeUsers, inactiveUsers, byRole, teams, projects] =
     await Promise.all([
-      prisma.user.count({ where: { AND: [userWhere, { banned: false }] } }),
-      prisma.user.count({ where: { AND: [userWhere, { banned: true }] } }),
+      prisma.user.count({ where: { banned: false } }),
+      prisma.user.count({ where: { banned: true } }),
       prisma.user.groupBy({
         by: ["role"],
-        where: { AND: [userWhere, { banned: false }] },
+        where: { banned: false },
         _count: { _all: true },
       }),
-      prisma.team.count({ where: teamWhere }),
-      prisma.project.count({ where: projectWhere }),
+      prisma.team.count({ where: { isActive: true } }),
+      prisma.project.count({ where: { isActive: true } }),
     ]);
 
   return {
