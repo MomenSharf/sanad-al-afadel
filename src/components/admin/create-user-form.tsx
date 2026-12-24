@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Briefcase,
@@ -29,7 +30,6 @@ import {
   type CreateUserData,
   type CreateUserInput,
 } from "@/lib/validations/user";
-import { useRouter } from "next/navigation";
 
 const ROLE_OPTIONS = ROLES.map((role) => ({
   value: role,
@@ -41,8 +41,8 @@ type Props = {
 };
 
 //  import updateUserSchema
-export function CreateUserForm({ teams, }: Props) {
-  const router = useRouter()
+export function CreateUserForm({ teams }: Props) {
+  const router = useRouter();
 
   const form = useForm<CreateUserInput, unknown, CreateUserData>({
     resolver: zodResolver(createUserSchema),
@@ -59,7 +59,6 @@ export function CreateUserForm({ teams, }: Props) {
       isActive: true,
     },
   });
-  
 
   const { control } = form;
   const { isSubmitting } = form.formState;
@@ -82,8 +81,8 @@ export function CreateUserForm({ teams, }: Props) {
 
     toast.success("تم إنشاء المستخدم بنجاح");
     form.reset();
-        router.push('/admin/teams')
-    
+    router.push("/admin/teams");
+    router.refresh();
   }
 
   return (

@@ -54,6 +54,7 @@ export function CreateProjectForm({ teams }: Props) {
         toast.success("تم إنشاء المشروع بنجاح");
         form.reset();
         router.push('/admin/teams')
+        router.refresh()
 
         return;
       }

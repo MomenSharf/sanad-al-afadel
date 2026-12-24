@@ -30,10 +30,7 @@ export function NewTeamCard({
       <CardContent>
         <CreateTeamForm
           supervisors={supervisors}
-          onSuccess={() => {
-            router.push("/admin/teams");
-            router.refresh(); // re-fetch the teams list
-          }}
+         
         />
       </CardContent>
     </Card>

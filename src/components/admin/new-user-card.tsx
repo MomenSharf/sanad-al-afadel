@@ -28,10 +28,7 @@ export function NewUserCard({
       <CardContent>
         <CreateUserForm
           teams={teams}
-          onSuccess={() => {
-            router.push("/admin/users");
-            router.refresh(); // re-fetch the users list
-          }}
+          
         />
       </CardContent>
     </Card>

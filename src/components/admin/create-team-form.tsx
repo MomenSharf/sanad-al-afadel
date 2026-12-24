@@ -56,6 +56,7 @@ export function CreateTeamForm({ supervisors }: Props) {
         toast.success("تم إنشاء الفريق بنجاح");
         form.reset();
         router.push('/admin/teams')
+        router.refresh()
         return;
       }
 

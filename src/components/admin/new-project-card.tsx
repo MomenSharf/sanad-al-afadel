@@ -30,10 +30,7 @@ export function NewProjectCard({
       <CardContent>
         <CreateProjectForm
           teams={teams}
-          onSuccess={() => {
-            router.push("/admin/projects");
-            router.refresh(); // re-fetch the projects list
-          }}
+      
         />
       </CardContent>
     </Card>
