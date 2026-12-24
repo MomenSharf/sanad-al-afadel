@@ -19,7 +19,7 @@ async function ProjectsContent() {
         description="ابدأ بإنشاء أول مشروع وإسناده إلى الفرق."
         action={
           <Button asChild>
-            <Link href="/projects/new-project">
+            <Link href="/admin/projects/new">
               <Plus />
               إنشاء مشروع
             </Link>

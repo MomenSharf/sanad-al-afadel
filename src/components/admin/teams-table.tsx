@@ -1,35 +1,36 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { useRouter } from "next/navigation"
-import { Copy, Eye, Pencil, Plus, UserCog, Users } from "lucide-react"
+import * as React from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Copy, Eye, Pencil, Plus, UserCog, Users } from "lucide-react";
 
 import {
   DataTable,
   type DataTableColumn,
   type FilterConfig,
   type RowAction,
-} from "@/components/data-table"
-import { Button } from "../ui/button"
-import Link from "next/link"
+} from "@/components/data-table";
+
+import { Button } from "../ui/button";
 
 type TeamItem = {
-  id: string
-  name: string
-  supervisor: { id: string; name: string }
-  _count: { members: number }
-}
+  id: string;
+  name: string;
+  supervisor: { id: string; name: string };
+  _count: { members: number };
+};
 
 // Flattened so sorting / filtering / export work on plain keys.
 type TeamRow = {
-  id: string
-  name: string
-  supervisorId: string
-  supervisorName: string
-  membersCount: number
-}
+  id: string;
+  name: string;
+  supervisorId: string;
+  supervisorName: string;
+  membersCount: number;
+};
 
-const nf = new Intl.NumberFormat("ar-EG")
+const nf = new Intl.NumberFormat("ar-EG");
 
 const columns: DataTableColumn<TeamRow>[] = [
   {
@@ -66,10 +67,10 @@ const columns: DataTableColumn<TeamRow>[] = [
         <span className="font-medium">{nf.format(r.membersCount)}</span>
       ),
   },
-]
+];
 
 export function TeamsTable({ teams }: { teams: TeamItem[] }) {
-  const router = useRouter()
+  const router = useRouter();
 
   const data = React.useMemo<TeamRow[]>(
     () =>
@@ -81,10 +82,12 @@ export function TeamsTable({ teams }: { teams: TeamItem[] }) {
         membersCount: t._count.members,
       })),
     [teams],
-  )
+  );
 
   const filters = React.useMemo<FilterConfig[]>(() => {
-    const supervisors = Array.from(new Set(teams.map((t) => t.supervisor.name)))
+    const supervisors = Array.from(
+      new Set(teams.map((t) => t.supervisor.name)),
+    );
     return supervisors.length > 1
       ? [
           {
@@ -93,8 +96,8 @@ export function TeamsTable({ teams }: { teams: TeamItem[] }) {
             options: supervisors.map((n) => ({ label: n, value: n })),
           },
         ]
-      : []
-  }, [teams])
+      : [];
+  }, [teams]);
 
   const rowActions = (): RowAction<TeamRow>[] => [
     {
@@ -128,7 +131,7 @@ export function TeamsTable({ teams }: { teams: TeamItem[] }) {
       icon: Copy,
       onClick: (r) => navigator.clipboard.writeText(r.name),
     },
-  ]
+  ];
 
   return (
     <DataTable
@@ -141,13 +144,13 @@ export function TeamsTable({ teams }: { teams: TeamItem[] }) {
       searchPlaceholder="ابحث باسم الفريق أو المشرف..."
       onRowClick={(r) => router.push(`/teams/${r.id}`)}
       toolbarActions={
-  <Button size="sm" className="h-8" asChild>
-    <Link href="/teams/new-team">
-      <Plus className="size-4" />
-      فريق جديد
-    </Link>
-  </Button>
-}
+        <Button size="sm" className="h-8" asChild>
+          <Link href="/admin/teams/new">
+            <Plus className="size-4" />
+            فريق جديد
+          </Link>
+        </Button>
+      }
     />
-  )
+  );
 }

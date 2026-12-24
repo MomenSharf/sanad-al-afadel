@@ -112,7 +112,7 @@ export function ProjectsTable({ projects }: { projects: ProjectItem[] }) {
       onRowClick={(r) => router.push(`/projects/${r.id}`)}
       toolbarActions={
         <Button size="sm" className="h-8" asChild>
-          <Link href="/projects/new-project">
+          <Link href="/admin/projects/new">
             <Plus className="size-4" />
             مشروع جديد
           </Link>

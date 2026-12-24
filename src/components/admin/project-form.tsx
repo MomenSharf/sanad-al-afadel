@@ -27,6 +27,7 @@ import {
   createProjectSchema,
   updateProjectSchema,
 } from "@/lib/validations/project";
+import { useRouter } from "next/navigation";
 
 type ProjectInput = z.input<typeof createProjectSchema>;
 type ProjectData = z.output<typeof createProjectSchema>;
@@ -45,7 +46,6 @@ type Props = {
   teams: { id: string; name: string }[];
   /** Pass a project to switch the form into edit mode. Omit it to create. */
   project?: ProjectToEdit;
-  onSuccess?: () => void;
 };
 
 const CREATE_DEFAULTS: ProjectInput = {
@@ -66,10 +66,12 @@ function getDefaults(project?: ProjectToEdit): ProjectInput {
   };
 }
 
-export function ProjectForm({ teams, project, onSuccess }: Props) {
+export function ProjectForm({ teams, project }: Props) {
   const isEdit = !!project;
   const formId = isEdit ? "edit-project-form" : "create-project-form";
   const [isPending, startTransition] = useTransition();
+
+  const router = useRouter()
 
   const form = useForm<ProjectInput, unknown, ProjectData>({
     resolver: zodResolver(
@@ -94,8 +96,8 @@ export function ProjectForm({ teams, project, onSuccess }: Props) {
         form.reset(
           isEdit ? getDefaults({ ...project, ...values }) : CREATE_DEFAULTS,
         );
-        onSuccess?.();
-        return;
+        router.push('/admin/projects')
+        return
       }
 
       if (result.fieldErrors) {

@@ -183,7 +183,7 @@ export function UsersTable({ users }: { users: UserItem[] }) {
       onRowClick={(r) => router.push(`/admin/users/${r.id}`)}
 toolbarActions={
   <Button size="sm" className="h-8" asChild>
-    <Link href="/users/new-user">
+    <Link href="/admin/users/new">
       <Plus className="size-4" />
       مستخدم جديد
     </Link>

@@ -1,33 +1,50 @@
-// app/admin/users/new/page.tsx
-import { UserPlus } from "lucide-react";
-
+import { Suspense } from "react";
+import Link from "next/link";
+import { Plus, UsersRound } from "lucide-react";
 import { getTeams } from "@/actions/get-actions";
-import { PageHeader } from "@/components/shared/page-header";
-import { UserForm } from "@/components/admin/user-form";
-import { FormCard } from "@/components/admin/form-card";
+import { EmptyState } from "@/components/shared/empty-state";
+import { Button } from "@/components/ui/button";
+import { DataTableSkeleton } from "@/components/data-table/data-table-skeleton";
 
-export const metadata = { title: "مستخدم جديد | سند الأفاضل" };
+import { TeamsTable } from "@/components/admin/teams-table";
 
-export default async function NewUserPage() {
+async function TeamsContent() {
   const teams = await getTeams();
 
-  return (
-    <div className="mx-auto w-full max-w-3xl space-y-6 p-6">
-      <PageHeader
-        title="مستخدم جديد"
-        description="أنشئ حسابًا جديدًا وحدد صلاحيته والفريق التابع له."
-        icon={UserPlus}
-        backHref="/admin/users"
-        backLabel="العودة إلى المستخدمين"
+  if (teams.length === 0) {
+    return (
+      <EmptyState
+        icon={<UsersRound />}
+        title="لا توجد فرق بعد"
+        description="ابدأ بإنشاء أول فريق وإضافة الأعضاء إليه."
+        action={
+          <Button asChild>
+            <Link href="/admin/teams/new">
+              <Plus />
+              إنشاء فريق
+            </Link>
+          </Button>
+        }
       />
+    );
+  }
 
-      <FormCard
-        title="بيانات المستخدم"
-        description="أدخل بيانات الحساب والمعلومات الوظيفية."
-        icon={<UserPlus className="size-5" />}
+  return <TeamsTable teams={teams} />;
+}
+
+export default function TeamsPage() {
+  return (
+    <div className="py-4">
+      <Suspense
+        fallback={
+          <DataTableSkeleton
+            columnCount={5}
+            cellWidths={["w-32", "w-24", "w-20", "w-24", "w-16"]}
+          />
+        }
       >
-        <UserForm teams={teams} />
-      </FormCard>
+        <TeamsContent />
+      </Suspense>
     </div>
   );
 }

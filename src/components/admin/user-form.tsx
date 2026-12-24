@@ -29,6 +29,7 @@ import {
   type CreateUserData,
   type CreateUserInput,
 } from "@/lib/validations/user";
+import { useRouter } from "next/navigation";
 
 const ROLE_OPTIONS = ROLES.map((role) => ({
   value: role,
@@ -52,7 +53,6 @@ type Props = {
   teams: { id: string; name: string }[];
   /** Pass a user to switch the form into edit mode. Omit it to create. */
   user?: UserToEdit;
-  onSuccess?: () => void;
 };
 
 const CREATE_DEFAULTS: CreateUserInput = {
@@ -83,8 +83,10 @@ function getDefaults(user?: UserToEdit): CreateUserInput {
   };
 }
 
-export function UserForm({ teams, user, onSuccess }: Props) {
+export function UserForm({ teams, user }: Props) {
   const isEdit = !!user;
+
+  const router = useRouter()
 
   const form = useForm<CreateUserInput, unknown, CreateUserData>({
     resolver: zodResolver(
@@ -126,7 +128,8 @@ export function UserForm({ teams, user, onSuccess }: Props) {
 
     // create: clear the form. edit: keep the saved values as the new baseline.
     form.reset(isEdit ? getDefaults({ ...user, ...values }) : CREATE_DEFAULTS);
-    onSuccess?.();
+    
+    router.push('/admin/users')
   }
 
   return (

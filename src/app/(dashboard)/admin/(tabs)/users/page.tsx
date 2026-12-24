@@ -38,7 +38,7 @@ async function UsersContent({ params }: { params: SearchParams }) {
         description="ابدأ بإضافة أول مستخدم إلى النظام."
         action={
           <Button asChild>
-            <Link href="/users/new-user">
+            <Link href="/admin/users/new">
               <UserPlus />
               إضافة مستخدم
             </Link>

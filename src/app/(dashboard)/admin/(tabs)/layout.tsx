@@ -22,7 +22,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         icon={ShieldCheck}
       />
       <AdminTabs />
-      <div>{children}</div>
+      <div className="mx-2 md:mx-5">{children}</div>
     </div>
   );
 }

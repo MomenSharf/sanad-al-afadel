@@ -16,6 +16,7 @@ import {
 } from "@/components/form-fields";
 import { createTeamSchema, updateTeamSchema } from "@/lib/validations/team";
 import { createTeamAction, updateTeamAction } from "@/actions/team-actions";
+import { useRouter } from "next/navigation";
 
 type TeamInput = z.input<typeof createTeamSchema>;
 type TeamData = z.output<typeof createTeamSchema>;
@@ -34,7 +35,6 @@ type Props = {
   supervisors: { id: string; name: string }[];
   /** Pass a team to switch the form into edit mode. Omit it to create. */
   team?: TeamToEdit;
-  onSuccess?: () => void;
 };
 
 const CREATE_DEFAULTS: TeamInput = {
@@ -55,10 +55,12 @@ function getDefaults(team?: TeamToEdit): TeamInput {
   };
 }
 
-export function TeamForm({ supervisors, team, onSuccess }: Props) {
+export function TeamForm({ supervisors, team }: Props) {
   const isEdit = !!team;
   const formId = isEdit ? "edit-team-form" : "create-team-form";
   const [isPending, startTransition] = useTransition();
+
+  const router = useRouter()
 
   const form = useForm<TeamInput, unknown, TeamData>({
     resolver: zodResolver(
@@ -89,7 +91,7 @@ export function TeamForm({ supervisors, team, onSuccess }: Props) {
 
         // create: clear the form. edit: keep the saved values as the new baseline.
         form.reset(isEdit ? getDefaults({ ...team, ...values }) : CREATE_DEFAULTS);
-        onSuccess?.();
+        router.push('/admin/teams')
         return;
       }
 
