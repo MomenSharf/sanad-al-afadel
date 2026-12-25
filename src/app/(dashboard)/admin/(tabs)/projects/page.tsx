@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { FolderKanban, Plus } from "lucide-react";
-import { getProjects } from "@/actions/get-actions";
+import { getProjects } from "@/lib/queries/projects";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
 import { DataTableSkeleton } from "@/components/data-table/data-table-skeleton";

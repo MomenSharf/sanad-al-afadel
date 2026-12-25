@@ -1,0 +1,91 @@
+"use client";
+
+import { Inbox, LayoutList, UserRound, type LucideIcon } from "lucide-react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+
+import { SuggestionStatus } from "@/generated/prisma/enums";
+import { statusLabels, statusStyles } from "@/lib/suggestions/labels";
+import {
+  suggestionSearchSchema,
+  suggestionsHref,
+  type SuggestionTab,
+} from "@/lib/suggestions/search-params";
+import { cn } from "@/lib/utils";
+
+type Counts = Record<SuggestionTab, Record<SuggestionStatus, number>>;
+
+const scopes: { value: SuggestionTab; label: string; icon: LucideIcon }[] = [
+  { value: "all", label: "كل الاقتراحات", icon: Inbox },
+  { value: "mine", label: "اقتراحاتي", icon: UserRound },
+];
+
+const sum = (counts: Record<SuggestionStatus, number>) =>
+  Object.values(counts).reduce((total, n) => total + n, 0);
+
+export function SuggestionTabs({ counts }: { counts: Counts }) {
+  const searchParams = useSearchParams();
+  const { tab, status } = suggestionSearchSchema.parse(
+    Object.fromEntries(searchParams),
+  );
+
+  const chips = [
+    {
+      value: undefined,
+      label: "كل الحالات",
+      icon: LayoutList,
+      count: sum(counts[tab]),
+    },
+    ...Object.values(SuggestionStatus).map((value) => ({
+      value,
+      label: statusLabels[value],
+      icon: statusStyles[value].icon,
+      count: counts[tab][value],
+    })),
+  ];
+
+  return (
+    <div className="space-y-3">
+      <nav className="flex gap-6 border-b">
+        {scopes.map(({ value, label, icon: Icon }) => (
+          <Link
+            key={value}
+            href={suggestionsHref({ tab: value, status })}
+            scroll={false}
+            aria-current={tab === value ? "page" : undefined}
+            className={cn(
+              "-mb-px flex items-center gap-2 border-b-2 border-transparent pb-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground",
+              tab === value && "border-primary text-foreground",
+            )}
+          >
+            <Icon className="size-4" />
+            {label}
+            <span className="rounded-full bg-muted px-2 py-0.5 text-xs tabular-nums">
+              {status ? counts[value][status] : sum(counts[value])}
+            </span>
+          </Link>
+        ))}
+      </nav>
+
+      <nav className="flex gap-2 overflow-x-auto pb-1">
+        {chips.map(({ value, label, icon: Icon, count }) => (
+          <Link
+            key={value ?? "any"}
+            href={suggestionsHref({ tab, status: value })}
+            scroll={false}
+            aria-current={status === value ? "page" : undefined}
+            className={cn(
+              "flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+              status === value &&
+                "border-primary bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground",
+            )}
+          >
+            <Icon className="size-3.5" />
+            {label}
+            <span className="tabular-nums opacity-70">{count}</span>
+          </Link>
+        ))}
+      </nav>
+    </div>
+  );
+}

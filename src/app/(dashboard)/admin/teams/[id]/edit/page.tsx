@@ -2,7 +2,7 @@
 import { notFound } from "next/navigation";
 import { UserPen } from "lucide-react";
 
-import { getUsers } from "@/actions/get-actions";
+import { getUsers } from "@/lib/queries/users";
 import { TeamForm } from "@/components/admin/team-form";
 import { PageHeader } from "@/components/shared/page-header";
 import prisma from "@/lib/prisma";

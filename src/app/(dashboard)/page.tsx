@@ -23,7 +23,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { getAdminOverview, getRecentActivity } from "@/actions/get-actions";
+import {  getRecentActivity } from "@/lib/queries/activity";
+import {  getAdminOverview } from "@/lib/queries/overview";
 import { RecentActivities } from "@/components/dashboard/recent-activities";
 
 // Change this path to where your get-actions.ts lives

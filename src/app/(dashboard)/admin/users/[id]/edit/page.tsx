@@ -2,7 +2,7 @@
 import { notFound } from "next/navigation";
 import { UserPen } from "lucide-react";
 
-import { getTeams } from "@/actions/get-actions";
+import { getTeams } from "@/lib/queries/teams";
 import { FormCard } from "@/components/admin/form-card";
 import { UserForm } from "@/components/admin/user-form";
 import { PageHeader } from "@/components/shared/page-header";

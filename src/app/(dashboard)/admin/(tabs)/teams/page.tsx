@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { Plus, UsersRound } from "lucide-react";
-import { getTeams } from "@/actions/get-actions";
+import { getTeams } from "@/lib/queries/teams";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
 import { DataTableSkeleton } from "@/components/data-table/data-table-skeleton";

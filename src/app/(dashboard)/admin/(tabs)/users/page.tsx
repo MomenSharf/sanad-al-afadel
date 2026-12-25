@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { UserPlus, Users } from "lucide-react";
 
-import { getUsers } from "@/actions/get-actions";
+import { getUsers } from "@/lib/queries/users";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";

@@ -9,7 +9,7 @@ export const statement = {
   import: ["create", "read"],
   audit: ["read"],
   portfolio: ["create", "read", "delete", "update"],
-  suggestion: ["create", "read", "delete", "update"],
+  suggestion: ["create", "read", "delete", "update", "review"],
 } as const;
 
 export const ac = createAccessControl(statement);
@@ -24,7 +24,7 @@ export const roles = {
     import: ["create", "read"],
     audit: ["read"],
     portfolio: ["create", "read", "delete"],
-    suggestion: ["create", "read", "update", "delete"],
+    suggestion: ["create", "read", "update", "delete", "review"],
   }),
   MANAGER: ac.newRole({
     user: ["list", "get"],
