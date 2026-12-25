@@ -1,14 +1,13 @@
-import { BookUser, FolderOpen, Plus } from "lucide-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { connection } from "next/server";
+import { BookUser, FolderOpen, Plus } from "lucide-react";
 
 import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Role } from "@/generated/prisma/enums";
-import prisma from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth-lib/session";
 import { PortfolioCard } from "@/lib/portfolios/portfolio-card";
+import prisma from "@/lib/prisma";
 
 const dateFormatter = new Intl.DateTimeFormat("ar-EG", {
   dateStyle: "medium",
@@ -20,7 +19,8 @@ export default async function ClientDirectoryPage() {
   await connection();
 
   const user = await getSessionUser();
-  const isAdmin = user?.role === Role.ADMIN;
+
+  const isAdmin = !!user?.isAdmin;
 
   const portfolios = await prisma.portfolio.findMany({
     orderBy: { createdAt: "desc" },
@@ -61,11 +61,15 @@ export default async function ClientDirectoryPage() {
           </p>
         </div>
       ) : (
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-  {portfolios.map((portfolio) => (
-    <PortfolioCard key={portfolio.id} portfolio={portfolio} isAdmin={isAdmin} />
-  ))}
-</div>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {portfolios.map((portfolio) => (
+            <PortfolioCard
+              key={portfolio.id}
+              portfolio={portfolio}
+              isAdmin={isAdmin}
+            />
+          ))}
+        </div>
       )}
     </div>
   );

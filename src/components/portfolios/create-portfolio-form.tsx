@@ -1,9 +1,9 @@
 "use client";
 
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Briefcase, FileText } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -49,23 +49,26 @@ export function CreatePortfolioForm() {
   const form = useForm<CreatePortfolioInput, unknown, CreatePortfolioData>({
     resolver: zodResolver(createPortfolioSchema),
     defaultValues: { name: "", description: "", searchable: [] },
-    mode: 'onSubmit'
+    mode: "onSubmit",
   });
 
-  const { control } = form;
-  const { isSubmitting } = form.formState;
+  const {
+    control,
+    formState: { isSubmitting },
+  } = form;
 
   async function onFileChange(file?: File) {
-  setColumns([]);
-  form.setValue("searchable", []); // keep this: clears the old file's choices
-  if (!file) return;
+    setColumns([]);
+    form.setValue("searchable", []); // keep this: clears the old file's choices
+    if (!file) return;
 
-  try {
-    setColumns(await readHeaders(file));
-  } catch {
-    toast.error("تعذر قراءة الملف");
+    try {
+      setColumns(await readHeaders(file));
+    } catch {
+      toast.error("تعذر قراءة الملف");
+    }
   }
-}
+  
   async function onSubmit(values: CreatePortfolioData) {
     const formData = new FormData();
     formData.set("name", values.name);

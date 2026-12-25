@@ -91,8 +91,6 @@ export function filterByRole<T extends RoleBasedItem>(
   role: Role,
 ): T[] {
   return items.filter((item) => {
-    console.log(item.roles);
-
     item.roles.includes(role);
   });
 }
@@ -109,7 +107,6 @@ type AppSidebarProps = React.ComponentProps<typeof Sidebar> & {
 
 export function AppSidebar({ role, ...props }: AppSidebarProps) {
   const navigation = getSidebarNavigation(role);
-  console.log(navigation);
 
   return (
     <Sidebar side="right" collapsible="icon" {...props}>

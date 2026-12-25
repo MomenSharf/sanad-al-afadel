@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 
 // 👇 copy the safeAction and AppError import lines from users-actions.ts here
 
-import { getSessionUser } from "@/lib/auth-lib/session";
+import { getSessionUser, requireUser } from "@/lib/auth-lib/session";
 import { parseExcel } from "@/lib/portfolios/parse-excel";
 import prisma from "@/lib/prisma";
 import {
@@ -23,8 +23,7 @@ export const createPortfolioAction = safeAction(
     permission: { portfolio: ["create"] },
   },
   async ({ input, audit }) => {
-    const user = await getSessionUser();
-    if (!user) throw new AppError("CONFLICT", "يرجى تسجيل الدخول");
+    const user = await requireUser();
 
     const nameTaken = await prisma.portfolio.findUnique({
       where: { name: input.name },

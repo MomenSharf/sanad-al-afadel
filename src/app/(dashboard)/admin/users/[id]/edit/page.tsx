@@ -37,8 +37,6 @@ export default async function EditUserPage({ params }: Props) {
 
 
   if (!user) notFound();
-
-  console.log(user);
   
 
   const { banned, ...resUser } = user;

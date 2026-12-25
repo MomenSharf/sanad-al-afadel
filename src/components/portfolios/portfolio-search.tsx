@@ -3,6 +3,7 @@
 import { Search } from "lucide-react";
 import Form from "next/form";
 import { useState } from "react";
+import { useFormStatus } from "react-dom";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,41 +17,46 @@ type Props = {
 
 export function PortfolioSearch({ action, columns, defaultBy, defaultQuery }: Props) {
   const [by, setBy] = useState(defaultBy);
-  const selected = columns.find((c) => c.key === by);
 
   return (
-    <Form action={action} className="space-y-2">
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <select
-          name="by"
-          value={by}
-          onChange={(e) => setBy(e.target.value)}
-          aria-label="البحث حسب"
-          className="h-9 rounded-md border bg-background px-3 text-sm"
-        >
-          <option value="">كل الأعمدة</option>
-          {columns.map((c) => (
-            <option key={c.key} value={c.key}>
-              {c.label}
-            </option>
-          ))}
-        </select>
+    <Form action={action} className="space-y-3">
+      <input type="hidden" name="by" value={by} />
 
+      <div className="flex gap-2">
         <Input
           name="q"
           defaultValue={defaultQuery}
-          placeholder={selected ? `ابحث بـ ${selected.label}...` : "ابحث في كل البيانات..."}
+          placeholder="ابحث..."
+          className="h-11 rounded-full px-5"
         />
-
-        <Button type="submit">
-          <Search className="size-4" />
-          بحث
-        </Button>
+        <SubmitButton />
       </div>
 
-      <p className="text-sm text-muted-foreground">
-        يمكنك البحث بـ: {columns.map((c) => c.label).join("، ")}
-      </p>
+      <div className="flex flex-wrap gap-1">
+        {[{ key: "", label: "الكل" }, ...columns].map((c) => (
+          <Button
+            key={c.key}
+            type="button"
+            size="sm"
+            variant={by === c.key ? "secondary" : "ghost"}
+            onClick={() => setBy(c.key)}
+            className="rounded-full"
+          >
+            {c.label}
+          </Button>
+        ))}
+      </div>
     </Form>
+  );
+}
+
+function SubmitButton() {
+  const { pending } = useFormStatus();
+
+  return (
+    <Button type="submit" disabled={pending} className="h-11 rounded-full px-5">
+      <Search className={pending ? "size-4 animate-pulse" : "size-4"} />
+      {pending ? "لحظة..." : "بحث"}
+    </Button>
   );
 }
