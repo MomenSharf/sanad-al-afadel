@@ -102,6 +102,11 @@ export type PortfolioRecord = Prisma.PortfolioRecordModel
  */
 export type Suggestion = Prisma.SuggestionModel
 /**
+ * Model Solution
+ * 
+ */
+export type Solution = Prisma.SolutionModel
+/**
  * Model ImportJob
  * 
  */

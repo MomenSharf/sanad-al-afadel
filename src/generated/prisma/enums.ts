@@ -49,3 +49,13 @@ export const SuggestionStatus = {
 } as const
 
 export type SuggestionStatus = (typeof SuggestionStatus)[keyof typeof SuggestionStatus]
+
+
+export const SolutionStatus = {
+  DRAFT: 'DRAFT',
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type SolutionStatus = (typeof SolutionStatus)[keyof typeof SolutionStatus]

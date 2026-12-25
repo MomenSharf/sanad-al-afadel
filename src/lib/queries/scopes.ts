@@ -1,7 +1,7 @@
 import "server-only";
 
 import type { Prisma } from "@/generated/prisma/client";
-import { Role } from "@/generated/prisma/enums";
+import { Role, SolutionStatus } from "@/generated/prisma/enums";
 
 /* Who can see what (applied inside every query) */
 
@@ -27,4 +27,16 @@ export function teamScope(a: Actor): Prisma.TeamWhereInput {
 
 export function projectScope(a: Actor): Prisma.ProjectWhereInput {
   return isAll(a) ? {} : { teams: { some: { team: teamScope(a) } } };
+}
+
+// Everyone: approved + their own. Admin: also everything except other people's drafts.
+export function solutionScope(a: Actor): Prisma.SolutionWhereInput {
+  return {
+    OR: [
+      { authorId: a.id },
+      a.role === Role.ADMIN
+        ? { status: { not: SolutionStatus.DRAFT } }
+        : { status: SolutionStatus.APPROVED },
+    ],
+  };
 }

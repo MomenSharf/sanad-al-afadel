@@ -409,6 +409,7 @@ export const ModelName = {
   Portfolio: 'Portfolio',
   PortfolioRecord: 'PortfolioRecord',
   Suggestion: 'Suggestion',
+  Solution: 'Solution',
   ImportJob: 'ImportJob'
 } as const
 
@@ -425,7 +426,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "rateLimit" | "team" | "project" | "projectTeam" | "auditLog" | "portfolio" | "portfolioRecord" | "suggestion" | "importJob"
+    modelProps: "user" | "session" | "account" | "verification" | "rateLimit" | "team" | "project" | "projectTeam" | "auditLog" | "portfolio" | "portfolioRecord" | "suggestion" | "solution" | "importJob"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1317,6 +1318,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Solution: {
+      payload: Prisma.$SolutionPayload<ExtArgs>
+      fields: Prisma.SolutionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SolutionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolutionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SolutionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolutionPayload>
+        }
+        findFirst: {
+          args: Prisma.SolutionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolutionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SolutionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolutionPayload>
+        }
+        findMany: {
+          args: Prisma.SolutionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolutionPayload>[]
+        }
+        create: {
+          args: Prisma.SolutionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolutionPayload>
+        }
+        createMany: {
+          args: Prisma.SolutionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SolutionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolutionPayload>[]
+        }
+        delete: {
+          args: Prisma.SolutionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolutionPayload>
+        }
+        update: {
+          args: Prisma.SolutionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolutionPayload>
+        }
+        deleteMany: {
+          args: Prisma.SolutionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SolutionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SolutionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolutionPayload>[]
+        }
+        upsert: {
+          args: Prisma.SolutionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolutionPayload>
+        }
+        aggregate: {
+          args: Prisma.SolutionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSolution>
+        }
+        groupBy: {
+          args: Prisma.SolutionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SolutionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SolutionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SolutionCountAggregateOutputType> | number
+        }
+      }
+    }
     ImportJob: {
       payload: Prisma.$ImportJobPayload<ExtArgs>
       fields: Prisma.ImportJobFieldRefs
@@ -1600,6 +1675,24 @@ export const SuggestionScalarFieldEnum = {
 export type SuggestionScalarFieldEnum = (typeof SuggestionScalarFieldEnum)[keyof typeof SuggestionScalarFieldEnum]
 
 
+export const SolutionScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  content: 'content',
+  plainText: 'plainText',
+  status: 'status',
+  authorId: 'authorId',
+  reviewedById: 'reviewedById',
+  reviewNote: 'reviewNote',
+  reviewedAt: 'reviewedAt',
+  submittedAt: 'submittedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SolutionScalarFieldEnum = (typeof SolutionScalarFieldEnum)[keyof typeof SolutionScalarFieldEnum]
+
+
 export const ImportJobScalarFieldEnum = {
   id: 'id',
   target: 'target',
@@ -1795,6 +1888,20 @@ export type ListEnumSuggestionStatusFieldRefInput<$PrismaModel> = FieldRefInputT
 
 
 /**
+ * Reference to a field of type 'SolutionStatus'
+ */
+export type EnumSolutionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SolutionStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'SolutionStatus[]'
+ */
+export type ListEnumSolutionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SolutionStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'ImportStatus'
  */
 export type EnumImportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ImportStatus'>
@@ -1984,6 +2091,7 @@ export type GlobalOmitConfig = {
   portfolio?: Prisma.PortfolioOmit
   portfolioRecord?: Prisma.PortfolioRecordOmit
   suggestion?: Prisma.SuggestionOmit
+  solution?: Prisma.SolutionOmit
   importJob?: Prisma.ImportJobOmit
 }
 

@@ -81,6 +81,8 @@ model User {
   portfolios          Portfolio[]
   suggestions         Suggestion[] @relation("SuggestionAuthor")
   reviewedSuggestions Suggestion[] @relation("SuggestionReviewer")
+  solutions           Solution[]   @relation("SolutionAuthor")
+  reviewedSolutions   Solution[]   @relation("SolutionReviewer")
 
   @@unique([email])
   @@unique([employeeCode])
@@ -315,6 +317,37 @@ model Suggestion {
   @@index([authorId])
   @@index([reviewerId])
   @@map("suggestion")
+}
+
+enum SolutionStatus {
+  DRAFT // only the author is working on it
+  PENDING // waiting for admin review
+  APPROVED // visible to everyone
+  REJECTED // needs changes, with a note from the admin
+}
+
+model Solution {
+  id        String         @id @default(cuid())
+  title     String
+  content   Json // BlockNote blocks
+  plainText String         @default("") // for search and card preview
+  status    SolutionStatus @default(DRAFT)
+
+  authorId String
+  author   User   @relation("SolutionAuthor", fields: [authorId], references: [id])
+
+  reviewedById String?
+  reviewedBy   User?     @relation("SolutionReviewer", fields: [reviewedById], references: [id])
+  reviewNote   String?
+  reviewedAt   DateTime?
+  submittedAt  DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, updatedAt])
+  @@index([authorId, status])
+  @@map("solution")
 }
 
 // ─────────────────────────────────────────────────────────────

@@ -10,6 +10,7 @@ export const statement = {
   audit: ["read"],
   portfolio: ["create", "read", "delete", "update"],
   suggestion: ["create", "read", "delete", "update", "review"],
+  solution: ["create", "update", "review"],
 } as const;
 
 export const ac = createAccessControl(statement);
@@ -17,7 +18,15 @@ export const ac = createAccessControl(statement);
 // Note: no "delete" and no "impersonate" for anyone
 export const roles = {
   ADMIN: ac.newRole({
-    user: ["create", "list", "get", "update", "set-role", "ban", "set-password"],
+    user: [
+      "create",
+      "list",
+      "get",
+      "update",
+      "set-role",
+      "ban",
+      "set-password",
+    ],
     session: ["list", "revoke"],
     team: ["create", "read", "update", "deactivate"],
     project: ["create", "read", "update", "deactivate", "assign-team"],
@@ -25,6 +34,7 @@ export const roles = {
     audit: ["read"],
     portfolio: ["create", "read", "delete"],
     suggestion: ["create", "read", "update", "delete", "review"],
+    solution: ["create", "update", "review"],
   }),
   MANAGER: ac.newRole({
     user: ["list", "get"],
@@ -42,6 +52,7 @@ export const roles = {
     import: ["create", "read"],
     portfolio: ["read"],
     suggestion: ["create", "read"],
+    solution: ["create", "update"],
   }),
   COLLECTOR: ac.newRole({
     team: ["read"],
@@ -56,7 +67,10 @@ export type Permissions = {
 };
 
 /** Sync check, usable in server code and in client components (to hide buttons). */
-export function can(role: string | null | undefined, perms: Permissions): boolean {
+export function can(
+  role: string | null | undefined,
+  perms: Permissions,
+): boolean {
   if (!role || !(role in roles)) return false;
   return roles[role as RoleName].authorize(perms as never).success;
 }
