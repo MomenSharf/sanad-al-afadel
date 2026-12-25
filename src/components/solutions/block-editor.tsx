@@ -22,12 +22,24 @@ export default function BlockEditor({
 }: BlockEditorProps) {
   const { resolvedTheme } = useTheme();
 
+  async function uploadFile(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = () => reject(reader.error);
+
+    reader.readAsDataURL(file);
+  });
+}
+
   const editor = useCreateBlockNote({
     dictionary: ar,
     // BlockNote throws on an empty array
     initialContent: initialContent?.length
       ? (initialContent as PartialBlock[])
       : undefined,
+      uploadFile,
   });
 
   return (
