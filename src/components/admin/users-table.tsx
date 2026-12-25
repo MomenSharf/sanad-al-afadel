@@ -4,7 +4,7 @@ import * as React from "react"
 import { useRouter } from "next/navigation"
 import { CheckCircle2, Copy, Eye, Mail, Pencil, Phone, Plus, ShieldOff, UserPlus } from "lucide-react"
 
-import type { getUsers } from "@/actions/get-actions"
+import type { getUsers } from "@/lib/queries/users"
 import {
   DataTable,
   type DataTableColumn,

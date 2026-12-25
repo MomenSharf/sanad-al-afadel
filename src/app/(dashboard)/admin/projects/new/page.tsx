@@ -1,7 +1,7 @@
 // app/admin/projects/new/page.tsx
 import { FolderPlus } from "lucide-react";
 
-import { getTeams } from "@/actions/get-actions";
+import { getTeams } from "@/lib/queries/teams";
 import { ProjectForm } from "@/components/admin/project-form";
 import { PageHeader } from "@/components/shared/page-header";
 import { FormCard } from "@/components/admin/form-card";

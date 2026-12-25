@@ -13,25 +13,15 @@ import { auth } from "./auth";
 export type SessionUser = (typeof auth.$Infer.Session)["user"];
 
 export async function getSessionUser() {
-  let session;
-  try {
-    session = await auth.api.getSession({
-      headers: await headers(),
-    });
-  } catch (e: any) {
-    console.log("CODE:", e?.code ?? e?.cause?.code);
-    console.log("META:", e?.meta);
-    console.log("CAUSE:", e?.cause);
-    throw e;
-  }
-
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
   if (!session?.user) return null;
 
-  const isAdmin = session.user.role === Role.ADMIN;
+  const isAdmin = Boolean(session.user.role === Role.ADMIN);
 
   return { ...session.user, isAdmin };
-} 
-
+}
 export async function requireUser(opts?: { allowPasswordChange?: boolean }) {
   const user = await getSessionUser();
   if (!user) throw new AppError("UNAUTHENTICATED", "Please sign in");
