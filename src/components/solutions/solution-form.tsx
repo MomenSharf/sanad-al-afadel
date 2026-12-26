@@ -3,6 +3,7 @@
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { ArrowRight, Loader2, Send } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import type { z } from "zod";
@@ -16,13 +17,7 @@ import {
   SolutionBlockEditor,
 } from "@/components/solutions/solution-block-editor";
 import { Button } from "@/components/ui/button";
-import {
-  Field,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import { FieldError } from "@/components/ui/field";
 import { SolutionStatus } from "@/generated/prisma/enums";
 import { createSolutionSchema } from "@/lib/validations/solutions";
 
@@ -82,22 +77,72 @@ export function SolutionForm({ solution }: Props) {
   };
 
   return (
-    <form onSubmit={(e) => e.preventDefault()} className="space-y-6">
-      <FieldGroup>
+    <form
+      dir="rtl"
+      onSubmit={(e) => e.preventDefault()}
+      className="min-h-dvh bg-background"
+    >
+      <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 bg-background/80 px-4 backdrop-blur">
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={() => router.back()}
+        >
+          <ArrowRight />
+          رجوع
+        </Button>
+
+        <div className="flex items-center gap-2">
+          {!needsReview && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              disabled={isPending}
+              onClick={() => save("draft")}
+            >
+              حفظ كمسودة
+            </Button>
+          )}
+          <Button
+            type="button"
+            size="sm"
+            disabled={isPending}
+            onClick={() => save("submit")}
+          >
+            {isPending ? <Loader2 className="animate-spin" /> : <Send />}
+            إرسال للمراجعة
+          </Button>
+        </div>
+      </header>
+
+      <div className="mx-auto w-full max-w-4xl pt-12">
         <Controller
           name="title"
           control={form.control}
           render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="title">عنوان الحل</FieldLabel>
-              <Input
+            <div className="mb-6 px-[54px]">
+              <textarea
                 {...field}
-                id="title"
+                rows={1}
+                autoFocus={!solution}
+                aria-label="عنوان الحل"
                 aria-invalid={fieldState.invalid}
-                placeholder="اكتب عنوانًا واضحًا"
+                placeholder="بدون عنوان"
+                onKeyDown={(e) => {
+                  if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
+                  e.preventDefault();
+                  document
+                    .querySelector<HTMLElement>(
+                      ".solution-editor [contenteditable='true']",
+                    )
+                    ?.focus();
+                }}
+                className="field-sizing-content w-full resize-none border-0 bg-transparent p-0 text-3xl leading-normal font-bold outline-none placeholder:text-muted-foreground/40 sm:text-4xl"
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
+            </div>
           )}
         />
 
@@ -105,38 +150,19 @@ export function SolutionForm({ solution }: Props) {
           name="content"
           control={form.control}
           render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel>تفاصيل الحل</FieldLabel>
-              <div className="min-h-64 rounded-md border py-3">
-                <SolutionBlockEditor
-                  initialContent={solution?.content}
-                  onChange={field.onChange}
-                />
-              </div>
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
+            <>
+              {fieldState.invalid && (
+                <div className="mb-3 px-[54px]">
+                  <FieldError errors={[fieldState.error]} />
+                </div>
+              )}
+              <SolutionBlockEditor
+                initialContent={solution?.content}
+                onChange={field.onChange}
+              />
+            </>
           )}
         />
-      </FieldGroup>
-
-      <div className="flex flex-wrap gap-2">
-        <Button
-          type="button"
-          disabled={isPending}
-          onClick={() => save("submit")}
-        >
-          إرسال للمراجعة
-        </Button>
-        {!needsReview && (
-          <Button
-            type="button"
-            variant="outline"
-            disabled={isPending}
-            onClick={() => save("draft")}
-          >
-            حفظ كمسودة
-          </Button>
-        )}
       </div>
     </form>
   );

@@ -1,0 +1,20 @@
+/* Arabic font, also for BlockNote's floating menus */
+.solution-editor .bn-container,
+.solution-editor .bn-default-styles,
+.bn-root {
+  font-family: var(--font-arabic), system-ui, sans-serif;
+}
+
+/* No box: the editor blends into the page */
+.solution-editor .bn-editor {
+  min-height: 60vh;
+  background: transparent;
+  /* keeps room for the + and drag handles */
+  padding-inline: 54px;
+  padding-bottom: 30vh;
+  font-size: 1.0625rem;
+}
+
+.solution-editor .bn-inline-content {
+  line-height: 1.9;
+}
