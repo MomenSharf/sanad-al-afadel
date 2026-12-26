@@ -8,6 +8,8 @@ type Props = {
   searchParams: Promise<{ callbackUrl?: string }>;
 };
 
+export const instant = false;
+
 export default async function LoginPage({ searchParams }: Props) {
   const { callbackUrl } = await searchParams;
 

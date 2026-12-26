@@ -1,14 +1,19 @@
-
+import { redirect } from "next/navigation";
 
 import { LoginAside } from "@/components/auth/login-aside";
-import { LoginForm } from "@/components/auth/login-form";
 import Logo from "@/components/shared/logo";
+import { getSessionUser } from "@/lib/auth-lib/session";
+
+export const instant = false;
 
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const user = await getSessionUser();
+
+  if (user) return redirect("/");
 
   return (
     <main
@@ -25,7 +30,7 @@ export default async function RootLayout({
         </header>
 
         <div className="flex flex-1 items-center justify-center py-10">
-         {children}
+          {children}
         </div>
 
         <footer className="text-center text-xs text-muted-foreground">
