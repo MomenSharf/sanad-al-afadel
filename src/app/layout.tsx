@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cairo, Inter } from "next/font/google";
 
 import { AppProviders } from "@/components/providers/app-providers";
@@ -17,6 +17,12 @@ const cairo = Cairo({
 export const metadata: Metadata = {
   title: "سند الأفاضل",
   description: "النظام الداخلي لإدارة العمليات",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  interactiveWidget: "resizes-content",
 };
 
 export default async function RootLayout({

@@ -31,6 +31,7 @@ export const auth = betterAuth({
   session: {
     expiresIn: 60 * 60 * 8, // 8h
     updateAge: 60 * 60,
+    cookieCache: { enabled: true, maxAge: 60 },
     // No cookieCache on purpose: role changes and bans must apply immediately
   },
 

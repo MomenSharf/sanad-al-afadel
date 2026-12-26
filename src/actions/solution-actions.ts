@@ -21,13 +21,14 @@ const pendingFields = () => ({
   reviewNote: null,
 });
 
+
 export const createSolutionAction = safeAction(
   { schema: createSolutionSchema, permission: { solution: ["create"] } },
   async ({ input, user, audit }) => {
     const created = await prisma.solution.create({
       data: {
         title: input.title,
-        content: input.content as Prisma.InputJsonValue,
+        content: JSON.parse(JSON.stringify(input.content)) as Prisma.InputJsonValue,
         plainText: toPlainText(input.content),
         authorId: user.id, // never from the client
         ...(input.intent === "submit" ? pendingFields() : {}),
@@ -65,7 +66,7 @@ export const updateSolutionAction = safeAction(
       where: { id: input.id },
       data: {
         title: input.title,
-        content: input.content as Prisma.InputJsonValue,
+        content: JSON.parse(JSON.stringify(input.content)) as Prisma.InputJsonValue,
         plainText: toPlainText(input.content),
         ...(needsReview ? pendingFields() : {}),
       },
