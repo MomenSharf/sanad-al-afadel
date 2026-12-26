@@ -23,17 +23,20 @@ function countByStatus(
 
 export async function getSuggestionCounts() {
   const user = await requireUser();
+  const isAdmin = user.role === "admin";
 
   const [all, mine] = await Promise.all([
-    prisma.suggestion.groupBy({ by: ["status"], _count: { _all: true } }),
+    isAdmin
+      ? prisma.suggestion.groupBy({ by: ["status"], _count: { _all: true } })
+      : null,
     prisma.suggestion.groupBy({
       by: ["status"],
-      where: { author: { id: user.id } },
+      where: { authorId: user.id },
       _count: { _all: true },
     }),
   ]);
 
-  return { all: countByStatus(all), mine: countByStatus(mine) };
+  return { all: all ? countByStatus(all) : null, mine: countByStatus(mine) };
 }
 
 export async function getSuggestions(input: SuggestionFilters) {
