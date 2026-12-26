@@ -18,3 +18,15 @@
 .solution-editor .bn-inline-content {
   line-height: 1.9;
 }
+
+/* Reading view: no empty space meant for typing */
+.solution-editor .bn-editor[contenteditable="false"] {
+  min-height: 0;
+  padding-bottom: 4rem;
+}
+
+@media (max-width: 639px) {
+  .solution-editor .bn-editor[contenteditable="false"] {
+    padding-inline: 1rem;
+  }
+}
