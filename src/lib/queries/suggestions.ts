@@ -1,6 +1,6 @@
 import "server-only";
 
-import { SuggestionStatus } from "@/generated/prisma/client";
+import { Prisma, Role, SuggestionStatus } from "@/generated/prisma/client";
 import { requireUser } from "@/lib/auth-lib/session";
 import prisma from "@/lib/prisma";
 import {
@@ -8,6 +8,19 @@ import {
   suggestionSearchSchema,
   type SuggestionFilters,
 } from "@/lib/suggestions/search-params";
+
+// Admin: "all" is everything. Non-admin: "all" is approved only.
+// "mine" is always the user's own suggestions, with any status.
+function visibleWhere(
+  userId: string,
+  isAdmin: boolean,
+  tab: SuggestionFilters["tab"],
+): Prisma.SuggestionWhereInput {
+  if (tab === "mine") return { authorId: userId };
+  if (isAdmin) return {};
+
+  return { status: SuggestionStatus.IMPLEMENTED };
+}
 
 function countByStatus(
   groups: { status: SuggestionStatus; _count: { _all: number } }[],
@@ -23,29 +36,32 @@ function countByStatus(
 
 export async function getSuggestionCounts() {
   const user = await requireUser();
-  const isAdmin = user.role === "admin";
+  const isAdmin = user.role === Role.ADMIN;
 
   const [all, mine] = await Promise.all([
-    isAdmin
-      ? prisma.suggestion.groupBy({ by: ["status"], _count: { _all: true } })
-      : null,
     prisma.suggestion.groupBy({
       by: ["status"],
-      where: { authorId: user.id },
+      where: visibleWhere(user.id, isAdmin, "all"),
+      _count: { _all: true },
+    }),
+    prisma.suggestion.groupBy({
+      by: ["status"],
+      where: visibleWhere(user.id, isAdmin, "mine"),
       _count: { _all: true },
     }),
   ]);
 
-  return { all: all ? countByStatus(all) : null, mine: countByStatus(mine) };
+  return { isAdmin, all: countByStatus(all), mine: countByStatus(mine) };
 }
 
 export async function getSuggestions(input: SuggestionFilters) {
   const user = await requireUser();
+  const isAdmin = user.role === Role.ADMIN;
   const { tab, status, page } = suggestionSearchSchema.parse(input);
 
-  const where = {
-    ...(tab === "mine" && { author: { id: user.id } }),
-    ...(status && { status }),
+  // AND keeps both: the status filter can't override what the user may see
+  const where: Prisma.SuggestionWhereInput = {
+    AND: [visibleWhere(user.id, isAdmin, tab), status ? { status } : {}],
   };
 
   const total = await prisma.suggestion.count({ where });
@@ -74,7 +90,7 @@ export async function getSuggestions(input: SuggestionFilters) {
   const suggestions = rows.map(
     ({ author, reviewNote, reviewedAt, reviewer, ...suggestion }) => {
       const isOwner = author.id === user.id;
-      const canSeeReview = isOwner || Boolean(user.isAdmin);
+      const canSeeReview = isOwner || isAdmin;
 
       return {
         ...suggestion,

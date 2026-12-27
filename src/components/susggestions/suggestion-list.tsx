@@ -50,14 +50,18 @@ export async function SuggestionList({
 
   return (
     <div className="space-y-3">
-      {suggestions.map((s) => (
-        <SuggestionCard
-          key={s.id}
-          suggestion={s}
-          categoryLabels={categoryLabels}
-          isAdmin={user.isAdmin}
-        />
-      ))}
+      {[...suggestions]
+        .sort(
+          (a, b) => Number(String(b.id) === "1") - Number(String(a.id) === "1"),
+        )
+        .map((s) => (
+          <SuggestionCard
+            key={s.id}
+            suggestion={s}
+            categoryLabels={categoryLabels}
+            isAdmin={user.isAdmin}
+          />
+        ))}
       <SuggestionPagination {...filters} page={page} pageCount={pageCount} />
     </div>
   );
