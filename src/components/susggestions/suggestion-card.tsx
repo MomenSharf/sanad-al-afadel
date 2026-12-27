@@ -8,6 +8,7 @@ import { statusLabels, statusStyles } from "@/lib/suggestions/labels";
 import { cn } from "@/lib/utils";
 
 import { ReviewDialog } from "./review-dialog";
+import { ExpandableText } from "../shared/expandable-text";
 
 type SuggestionCardProps = {
   suggestion: Awaited<ReturnType<typeof getSuggestions>>["suggestions"][number];
@@ -71,9 +72,7 @@ export function SuggestionCard({
 
         <div className="space-y-1.5">
           <h3 className="break-words font-semibold leading-snug">{title}</h3>
-          <p className="whitespace-pre-line break-words text-sm leading-relaxed text-muted-foreground">
-            {description}
-          </p>
+          <ExpandableText text={description} />
         </div>
 
         {reviewNote && (
