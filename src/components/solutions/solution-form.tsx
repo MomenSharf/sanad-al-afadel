@@ -122,7 +122,7 @@ export function SolutionForm({ solution }: Props) {
           name="title"
           control={form.control}
           render={({ field, fieldState }) => (
-            <div className="mb-6 px-[54px]">
+            <div className="mb-6 px-2">
               <textarea
                 {...field}
                 rows={1}
@@ -152,7 +152,7 @@ export function SolutionForm({ solution }: Props) {
           render={({ field, fieldState }) => (
             <>
               {fieldState.invalid && (
-                <div className="mb-3 px-[54px]">
+                <div className="mb-3 px-2">
                   <FieldError errors={[fieldState.error]} />
                 </div>
               )}

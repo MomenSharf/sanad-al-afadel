@@ -21,13 +21,7 @@ export default async function NewProjectPage() {
         backLabel="العودة إلى المشاريع"
       />
 
-      <FormCard
-        title="بيانات المشروع"
-        description="أدخل اسم المشروع واختر الفرق المرتبطة به."
-        icon={<FolderPlus className="size-5" />}
-      >
         <ProjectForm teams={teams} />
-      </FormCard>
     </div>
   );
 }

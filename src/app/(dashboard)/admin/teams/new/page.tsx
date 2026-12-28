@@ -20,13 +20,8 @@ export default async function NewTeamPage() {
         backLabel="العودة إلى الفرق"
       />
 
-      <FormCard
-        title="بيانات الفريق"
-        description="أدخل اسم الفريق واختر المشرف المسؤول."
-        icon={<UsersRound className="size-5" />}
-      >
+   
         <TeamForm supervisors={supervisors} />
-      </FormCard>
     </div>
   );
 }

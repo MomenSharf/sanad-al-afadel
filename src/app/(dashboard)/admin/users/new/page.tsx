@@ -2,8 +2,8 @@
 import { notFound } from "next/navigation";
 import { UserPlus } from "lucide-react";
 
-import { UserForm } from "@/components/admin/user-form";
 import { FormCard } from "@/components/admin/form-card";
+import { UserForm } from "@/components/admin/user-form";
 import { PageHeader } from "@/components/shared/page-header";
 import { getSessionUser } from "@/lib/auth-lib/session";
 import prisma from "@/lib/prisma";
@@ -31,12 +31,7 @@ export default async function NewUserPage() {
         backLabel="العودة إلى المستخدمين"
       />
 
-      <FormCard
-        title="بيانات المستخدم"
-        description="أدخل البيانات الأساسية للمستخدم وحدد صلاحيته وفريقه."
-      >
-        <UserForm teams={teams} />
-      </FormCard>
+      <UserForm teams={teams} />
     </div>
   );
 }
