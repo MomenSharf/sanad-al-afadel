@@ -8,7 +8,7 @@ import { requireUser } from "@/lib/auth-lib/session";
 import prisma from "@/lib/prisma";
 import { userScope } from "./scopes";
 
-const userSelect = {
+export const userSelect = {
   id: true,
   name: true,
   email: true,

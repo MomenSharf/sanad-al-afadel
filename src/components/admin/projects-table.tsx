@@ -84,7 +84,7 @@ export function ProjectsTable({ projects }: { projects: ProjectItem[] }) {
       id: "view",
       label: "عرض التفاصيل",
       icon: Eye,
-      onClick: (r) => router.push(`/projects/${r.id}`),
+      onClick: (r) => router.push(`/admin/projects/${r.id}`),
     },
     {
       id: "edit",
@@ -109,7 +109,7 @@ export function ProjectsTable({ projects }: { projects: ProjectItem[] }) {
       enableExport
       exportFileName="المشاريع"
       searchPlaceholder="ابحث باسم المشروع..."
-      onRowClick={(r) => router.push(`/projects/${r.id}`)}
+      onRowClick={(r) => router.push(`/admin/projects/${r.id}`)}
       toolbarActions={
         <Button size="sm" className="h-8" asChild>
           <Link href="/admin/projects/new">
